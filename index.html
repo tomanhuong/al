@@ -2,16 +2,17 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
+<!-- Bản 2.0 · 26/12/2026: mật khẩu, tự lưu mọi ô, hàng chờ trước khi gửi, bố cục điện thoại, trang chủ gọn, tab Trước chia 3 bước. Cần Code.gs V4. -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MASTER ACTION LEARNING — Yêu Thương - Hiện Diện</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
   --primary: #2B296D; --primary-light: #3d3a8c;
-  --white: #FFFFFF; --accent: #FDB913; --teal: #00A79D;
+  --white: #FFFFFF; --accent: #FDB913; --teal: #00A79D; --teal-dark: #00756E;
   --gray-bg: #F4F4F6; --gray-text: #3D3D3D;
-  --gray-mid: #9B9BAA; --gray-border: #E0E0EA;
-  --danger: #E53935; --success: #2e7d32;
+  --gray-mid: #64647A; --gray-border: #E0E0EA;
+  --danger: #D32F2F; --success: #2e7d32;
   --q-bg: #EEF3FF; --q-line: #4F6BD6;
   --a-bg: #F6F6F8; --a-line: #9B9BAA;
   --star-bg: #FFF6DC; --star-line: #E0A500;
@@ -19,7 +20,7 @@
   --radius: 10px;
   --shadow: 0 2px 12px rgba(43,41,109,0.08);
   --shadow-lg: 0 8px 32px rgba(43,41,109,0.14);
-  --note-fs: 11px; --note-lh: 1.40;
+  --note-fs: 13px; --note-lh: 1.40;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{font-size:16px;scroll-behavior:smooth;}
@@ -32,7 +33,7 @@ input,textarea,select{font-family:var(--font);}
 .app-header-title{display:flex;align-items:center;gap:12px;}
 .app-logo{width:40px;height:40px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:var(--primary);letter-spacing:-1px;flex-shrink:0;}
 .app-title-text h1{font-size:16px;font-weight:800;line-height:1.2;}
-.app-title-text p{font-size:11px;opacity:0.75;font-weight:500;}
+.app-title-text p{font-size:12px;opacity:0.75;font-weight:500;}
 .header-right{display:flex;align-items:center;gap:10px;}
 .header-sync{font-size:12px;padding:5px 12px;border-radius:20px;font-weight:600;white-space:nowrap;}
 .sync-ok{background:rgba(0,167,157,0.2);color:#7efff9;}
@@ -45,7 +46,7 @@ input,textarea,select{font-family:var(--font);}
 /* HOME TOOLBAR */
 .home-toolbar{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
 .toolbar-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
-.filter-label{font-size:10px;font-weight:700;color:var(--gray-mid);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;}
+.filter-label{font-size:12px;font-weight:700;color:var(--gray-mid);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;}
 .filter-input{padding:9px 12px;border:1.5px solid var(--gray-border);border-radius:8px;font-size:14px;background:var(--white);color:var(--gray-text);outline:none;transition:border-color 0.2s;width:100%;}
 .filter-input:focus{border-color:var(--primary);}
 .filter-search{flex:1;min-width:0;}
@@ -53,12 +54,12 @@ input,textarea,select{font-family:var(--font);}
 .filter-date-wrap .filter-group{flex:1;}
 .filter-group{display:flex;flex-direction:column;}
 .status-tabs{display:flex;gap:5px;flex-wrap:nowrap;}
-.status-tab{padding:8px 12px;border-radius:20px;font-size:12px;font-weight:600;background:var(--white);color:var(--gray-mid);border:1.5px solid var(--gray-border);transition:all 0.2s;white-space:nowrap;}
+.status-tab{padding:8px 12px;border-radius:20px;font-size:12px;font-weight:600;background:var(--white);color:var(--gray-mid);border:1.5px solid var(--gray-border);transition:background-color .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s;white-space:nowrap;}
 .status-tab.active{background:var(--primary);color:var(--white);border-color:var(--primary);}
 .status-tab:hover:not(.active){border-color:var(--primary);color:var(--primary);}
 .btn-clear{padding:8px 14px;border-radius:8px;font-size:12px;font-weight:500;background:var(--white);color:var(--gray-mid);border:1.5px solid var(--gray-border);white-space:nowrap;}
 .btn-clear:hover{color:var(--danger);border-color:var(--danger);}
-.btn-create{width:100%;padding:14px;background:var(--accent);color:var(--primary);font-weight:800;font-size:15px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.2s;box-shadow:0 2px 8px rgba(253,185,19,0.3);}
+.btn-create{width:100%;padding:14px;background:var(--accent);color:var(--primary);font-weight:800;font-size:15px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;gap:8px;transition:background-color .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s;box-shadow:0 2px 8px rgba(253,185,19,0.3);}
 .btn-create:hover{background:#f0a800;transform:translateY(-1px);}
 .btn-lib{padding:14px 20px;background:var(--primary);color:var(--white);font-weight:800;font-size:15px;border-radius:var(--radius);white-space:nowrap;box-shadow:var(--shadow);}
 .btn-lib:hover{background:var(--primary-light);}
@@ -66,24 +67,24 @@ input,textarea,select{font-family:var(--font);}
 .lib-item.off{opacity:.55;background:var(--gray-bg);}
 .lib-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
 .lib-name{font-size:13.5px;font-weight:700;color:var(--primary);flex:1;min-width:140px;}
-.lib-badge{font-size:9.5px;font-weight:800;padding:1px 7px;border-radius:9px;background:var(--gray-bg);color:var(--gray-mid);}
-.lib-badge.custom{background:rgba(0,167,157,.14);color:var(--teal);}
-.lib-badge.edited{background:var(--star-bg);color:#9a6b00;}
-.lib-use{font-size:11px;color:var(--gray-mid);white-space:nowrap;}
+.lib-badge{font-size:12px;font-weight:800;padding:1px 7px;border-radius:9px;background:var(--gray-bg);color:var(--gray-mid);}
+.lib-badge.custom{background:rgba(0,167,157,.14);color:var(--teal-dark);}
+.lib-badge.edited{background:var(--star-bg);color:#7a5500;}
+.lib-use{font-size:12px;color:var(--gray-mid);white-space:nowrap;}
 .lib-use b{color:var(--primary);}
-.lib-use .hi{color:var(--teal);} .lib-use .lo{color:#e65100;}
-.lib-q{font-size:11.5px;color:var(--gray-text);line-height:1.45;margin-top:5px;padding-left:9px;border-left:2px solid var(--gray-border);}
-.lib-q b{font-size:9.5px;color:var(--gray-mid);text-transform:uppercase;letter-spacing:.03em;}
-.lib-meta{font-size:10.5px;color:var(--gray-mid);margin-top:5px;}
+.lib-use .hi{color:var(--teal-dark);} .lib-use .lo{color:#b84300;}
+.lib-q{font-size:12px;color:var(--gray-text);line-height:1.45;margin-top:5px;padding-left:9px;border-left:2px solid var(--gray-border);}
+.lib-q b{font-size:12px;color:var(--gray-mid);text-transform:uppercase;letter-spacing:.03em;}
+.lib-meta{font-size:12px;color:var(--gray-mid);margin-top:5px;}
 .lib-acts{display:flex;gap:5px;}
 .lib-edit{margin-top:8px;padding-top:8px;border-top:1px dashed var(--gray-border);}
-.lib-edit label{display:block;font-size:10px;font-weight:800;color:var(--gray-mid);text-transform:uppercase;margin:6px 0 2px;}
+.lib-edit label{display:block;font-size:12px;font-weight:800;color:var(--gray-mid);text-transform:uppercase;margin:6px 0 2px;}
 .lib-edit input,.lib-edit textarea,.lib-edit select{width:100%;padding:7px 9px;border:1.5px solid var(--gray-border);border-radius:7px;font-size:12.5px;font-family:var(--font);outline:none;}
 .lib-edit textarea{min-height:46px;resize:vertical;line-height:1.45;}
 
 /* SESSION CARDS */
 .session-list{display:flex;flex-direction:column;gap:10px;}
-.session-card{background:var(--white);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;cursor:pointer;transition:all 0.2s;border-left:4px solid transparent;}
+.session-card{background:var(--white);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s;border-left:4px solid transparent;}
 .session-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);}
 .session-card.status-draft{border-left-color:var(--gray-mid);}
 .session-card.status-in_progress{border-left-color:var(--accent);}
@@ -94,12 +95,12 @@ input,textarea,select{font-family:var(--font);}
 .session-id{font-weight:700;font-size:13px;color:var(--primary);}
 .session-client{font-size:14px;font-weight:600;}
 .session-card-bottom{font-size:12px;color:var(--gray-mid);}
-.status-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:12px;}
+.status-badge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:12px;}
 .badge-draft{background:var(--gray-bg);color:var(--gray-mid);}
-.badge-in_progress{background:rgba(253,185,19,0.15);color:#a07000;}
-.badge-done{background:rgba(0,167,157,0.12);color:var(--teal);}
+.badge-in_progress{background:rgba(253,185,19,0.15);color:#7a5500;}
+.badge-done{background:rgba(0,167,157,0.12);color:var(--teal-dark);}
 .session-card-actions{display:flex;gap:5px;flex-shrink:0;}
-.btn-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;background:var(--gray-bg);transition:all 0.2s;color:var(--gray-text);}
+.btn-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;background:var(--gray-bg);transition:background-color .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s;color:var(--gray-text);}
 .btn-icon:hover{background:var(--primary);color:var(--white);}
 .btn-icon.danger:hover{background:var(--danger);color:var(--white);}
 .empty-state{text-align:center;padding:48px 16px;color:var(--gray-mid);}
@@ -112,21 +113,21 @@ input,textarea,select{font-family:var(--font);}
 .btn-back:hover{background:rgba(255,255,255,0.25);}
 .detail-title{flex:1;}
 .detail-title h2{font-size:15px;font-weight:700;}
-.detail-title p{font-size:11px;opacity:0.7;}
+.detail-title p{font-size:12px;opacity:0.7;}
 .tab-nav{display:flex;background:var(--white);border-radius:var(--radius);padding:3px;margin-bottom:10px;box-shadow:var(--shadow);gap:3px;}
-.tab-btn{flex:1;padding:7px 6px;border-radius:8px;font-size:12px;font-weight:600;background:transparent;color:var(--gray-mid);transition:all 0.2s;text-align:center;line-height:1.3;}
+.tab-btn{flex:1;padding:7px 6px;border-radius:8px;font-size:12px;font-weight:600;background:transparent;color:var(--gray-mid);transition:background-color .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s;text-align:center;line-height:1.3;}
 .tab-btn.active{background:var(--primary);color:var(--white);}
 .tab-btn:hover:not(.active){background:var(--gray-bg);color:var(--primary);}
 
 /* FORM */
 .form-section{background:var(--white);border-radius:var(--radius);padding:18px;margin-bottom:12px;box-shadow:var(--shadow);}
 .section-title{font-size:13px;font-weight:700;color:var(--primary);margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--gray-bg);display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
-.section-title-note{font-size:10px;color:var(--gray-mid);font-weight:400;margin-left:auto;}
+.section-title-note{font-size:12px;color:var(--gray-mid);font-weight:400;margin-left:auto;}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
 .form-full{margin-bottom:12px;}
 .form-col{display:flex;flex-direction:column;gap:4px;}
 .form-label{font-size:12px;font-weight:600;color:var(--gray-text);}
-.form-label-note{font-size:10px;color:var(--gray-mid);font-weight:400;}
+.form-label-note{font-size:12px;color:var(--gray-mid);font-weight:400;}
 .form-input{padding:9px 12px;border:1.5px solid var(--gray-border);border-radius:8px;font-size:13px;color:var(--gray-text);background:var(--white);outline:none;transition:border-color 0.2s;width:100%;}
 .form-input:focus{border-color:var(--primary);}
 .form-input[readonly]{background:var(--gray-bg);color:var(--gray-mid);}
@@ -142,18 +143,18 @@ input,textarea,select{font-family:var(--font);}
 .checklist-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px;}
 .checklist-checkbox{width:18px;height:18px;accent-color:var(--teal);flex-shrink:0;margin-top:2px;cursor:pointer;}
 .checklist-label{font-size:13px;font-weight:500;flex:1;line-height:1.4;}
-.checklist-label .label-en{font-size:10px;color:var(--gray-mid);font-weight:400;display:block;}
+.checklist-label .label-en{font-size:12px;color:var(--gray-mid);font-weight:400;display:block;}
 
 /* MEMBERS */
 .members-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:10px;}
 .member-card{background:var(--gray-bg);border-radius:8px;padding:11px;border:1.5px solid var(--gray-border);}
-.member-card-role{font-size:10px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:5px;}
-.member-card-role-en{font-size:9px;color:var(--gray-mid);text-transform:none;font-weight:400;}
-.comp-label{font-size:10px;color:var(--gray-mid);margin:6px 0 3px;}
+.member-card-role{font-size:12px;font-weight:700;color:var(--teal-dark);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:5px;}
+.member-card-role-en{font-size:12px;color:var(--gray-mid);text-transform:none;font-weight:400;}
+.comp-label{font-size:12px;color:var(--gray-mid);margin:6px 0 3px;}
 .comp-select-btn{width:100%;padding:7px 10px;border:1.5px solid var(--gray-border);border-radius:6px;font-size:12px;background:var(--white);color:var(--gray-text);text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;}
 .comp-select-btn:hover{border-color:var(--primary);}
 .comp-selected{color:var(--primary);font-weight:600;}
-.btn-add-member{border:2px dashed var(--gray-border);border-radius:8px;padding:11px;background:transparent;color:var(--gray-mid);font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:5px;transition:all 0.2s;width:100%;}
+.btn-add-member{border:2px dashed var(--gray-border);border-radius:8px;padding:11px;background:transparent;color:var(--gray-mid);font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:5px;transition:background-color .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s;width:100%;}
 .btn-add-member:hover{border-color:var(--primary);color:var(--primary);}
 
 /* COMPETENCY MODAL */
@@ -163,15 +164,15 @@ input,textarea,select{font-family:var(--font);}
 .modal-title{font-size:15px;font-weight:700;color:var(--primary);margin-bottom:3px;}
 .modal-note{font-size:12px;color:var(--gray-mid);margin-bottom:14px;}
 .comp-list{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;}
-.comp-option{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:8px;border:1.5px solid var(--gray-border);cursor:pointer;transition:all 0.2s;font-size:13px;}
+.comp-option{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:8px;border:1.5px solid var(--gray-border);cursor:pointer;transition:background-color .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s;font-size:13px;}
 .comp-option:hover{border-color:var(--primary);background:rgba(43,41,109,0.04);}
 .comp-option.selected{border-color:var(--primary);background:rgba(43,41,109,0.08);font-weight:700;}
 .comp-option.hi{border-color:var(--accent);background:#fffaf0;}
-.comp-option.add{border-style:dashed;color:var(--teal);font-weight:600;}
+.comp-option.add{border-style:dashed;color:var(--teal-dark);font-weight:600;}
 .co-tick{width:16px;flex-shrink:0;color:var(--primary);font-weight:800;}
 .co-name{flex:1;min-width:0;}
-.co-tag{font-size:9.5px;font-weight:700;color:var(--teal);background:rgba(0,167,157,.12);padding:1px 6px;border-radius:9px;}
-.co-use{font-size:10px;color:var(--gray-mid);}
+.co-tag{font-size:12px;font-weight:700;color:var(--teal-dark);background:rgba(0,167,157,.12);padding:1px 6px;border-radius:9px;}
+.co-use{font-size:12px;color:var(--gray-mid);}
 #compSearch{margin-bottom:10px;}
 .comp-option input[type="radio"]{accent-color:var(--primary);width:15px;height:15px;flex-shrink:0;}
 .comp-other-wrap{display:flex;gap:8px;margin-top:4px;}
@@ -183,7 +184,7 @@ input,textarea,select{font-family:var(--font);}
 /* FOLDABLE SECTION */
 .foldable.folded .fold-body{display:none;}
 .fold-caret{font-size:13px;color:var(--gray-mid);margin-left:6px;}
-.fold-summary{font-size:11px;font-weight:500;color:var(--gray-mid);}
+.fold-summary{font-size:12px;font-weight:500;color:var(--gray-mid);}
 .foldable.folded{padding:9px 16px;}
 .foldable.folded .section-title{border-bottom:none;padding-bottom:0;}
 
@@ -191,18 +192,18 @@ input,textarea,select{font-family:var(--font);}
 .sw-stack{position:sticky;top:0;z-index:60;background:var(--white);box-shadow:0 4px 14px rgba(43,41,109,.10);border-radius:var(--radius) var(--radius) 0 0;}
 .sw-bar{display:flex;align-items:center;gap:12px;padding:8px 16px 6px;background:var(--white);border-bottom:2px solid var(--gray-bg);flex-wrap:wrap;border-radius:var(--radius) var(--radius) 0 0;}
 .sw-time-wrap{display:flex;flex-direction:column;gap:1px;}
-.sw-clock{font-size:10px;color:var(--gray-mid);line-height:1.35;white-space:nowrap;}
+.sw-clock{font-size:12px;color:var(--gray-mid);line-height:1.35;white-space:nowrap;}
 .sw-clock b{color:var(--primary);font-weight:700;}
 .sw-time{font-size:27px;font-weight:800;color:var(--primary);font-variant-numeric:tabular-nums;letter-spacing:-0.5px;min-width:104px;line-height:1;}
 .sw-time.over{color:var(--danger);}
 .sw-controls{display:flex;gap:5px;}
-.sw-btn{width:36px;height:36px;border-radius:8px;background:var(--gray-bg);color:var(--primary);font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.sw-btn{width:36px;height:36px;border-radius:8px;background:var(--gray-bg);color:var(--primary);font-size:15px;display:flex;align-items:center;justify-content:center;transition:background-color .15s,color .15s;}
 .sw-btn:hover{background:var(--primary);color:var(--white);}
-.sw-btn.run{background:var(--teal);color:#fff;}
+.sw-btn.run{background:var(--teal-dark);color:#fff;}
 .sw-info{display:flex;flex-direction:column;gap:1px;min-width:190px;}
 .sw-stage-name{font-size:13px;font-weight:700;color:var(--primary);}
-.sw-stage-meta{font-size:11px;color:var(--gray-mid);}
-.sw-stage-meta b{color:var(--teal);}
+.sw-stage-meta{font-size:12px;color:var(--gray-mid);}
+.sw-stage-meta b{color:var(--teal-dark);}
 .sw-stage-meta b.over{color:var(--danger);}
 .btn-lap{padding:9px 14px;border-radius:8px;background:var(--accent);color:var(--primary);font-size:12px;font-weight:800;white-space:nowrap;}
 .btn-lap:hover{background:#f0a800;}
@@ -210,38 +211,38 @@ input,textarea,select{font-family:var(--font);}
 .mini-box.done{border-color:var(--danger);background:#fff1f1;animation:miniFlash .7s ease-in-out 6;}
 @keyframes miniFlash{0%,100%{background:#fff1f1;}50%{background:#ffd9d9;}}
 .mini-top{display:flex;align-items:center;gap:5px;}
-.mini-lab{font-size:10px;color:var(--gray-mid);font-weight:700;}
+.mini-lab{font-size:12px;color:var(--gray-mid);font-weight:700;}
 .mini-time{font-size:19px;font-weight:800;color:var(--primary);font-variant-numeric:tabular-nums;min-width:62px;text-align:center;line-height:1;}
 .mini-box.done .mini-time{color:var(--danger);}
-.mini-box.run .mini-time{color:var(--teal);}
-.mini-btn{width:24px;height:24px;border-radius:6px;background:var(--gray-bg);color:var(--primary);font-size:11px;display:flex;align-items:center;justify-content:center;}
+.mini-box.run .mini-time{color:var(--teal-dark);}
+.mini-btn{width:24px;height:24px;border-radius:6px;background:var(--gray-bg);color:var(--primary);font-size:12px;display:flex;align-items:center;justify-content:center;}
 .mini-btn:hover{background:var(--primary);color:#fff;}
 .mini-presets{display:flex;gap:3px;align-items:center;}
-.mini-chip{font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;background:var(--gray-bg);color:var(--gray-mid);}
+.mini-chip{font-size:12px;font-weight:700;padding:2px 7px;border-radius:10px;background:var(--gray-bg);color:var(--gray-mid);}
 .mini-chip.on{background:var(--primary);color:#fff;}
 .mini-chip:hover{background:var(--accent);color:var(--primary);}
-.mini-custom{width:48px;font-size:10px;padding:2px 3px;border:1px solid var(--gray-bg);border-radius:6px;text-align:center;}
-.sw-run-badge{font-size:11px;font-weight:800;color:var(--teal);margin-left:8px;font-variant-numeric:tabular-nums;}
-.sw-total{font-size:11px;color:var(--gray-mid);margin-left:auto;text-align:right;line-height:1.5;white-space:nowrap;}
+.mini-custom{width:48px;font-size:12px;padding:2px 3px;border:1px solid var(--gray-bg);border-radius:6px;text-align:center;}
+.sw-run-badge{font-size:12px;font-weight:800;color:var(--teal-dark);margin-left:8px;font-variant-numeric:tabular-nums;}
+.sw-total{font-size:12px;color:var(--gray-mid);margin-left:auto;text-align:right;line-height:1.5;white-space:nowrap;}
 .sw-total-input{width:54px;padding:2px 4px;border:1.5px solid var(--gray-border);border-radius:6px;font-size:14px;font-weight:800;color:var(--primary);text-align:center;outline:none;}
 .sw-total-input:focus{border-color:var(--accent);}
 .sw-total b{color:var(--primary);font-size:13px;}
 .sw-chips{display:flex;gap:4px;flex-wrap:wrap;width:100%;padding-top:2px;align-items:center;}
 .fs-group{display:inline-flex;gap:2px;}
 .sw-chip-list{display:contents;}
-.fs-btn{padding:2px 7px!important;font-size:10px!important;min-width:26px;}
+.fs-btn{padding:2px 7px!important;font-size:12px!important;min-width:26px;}
 .ask-item{border:1.5px solid var(--gray-bg);border-left-width:4px;border-radius:10px;padding:10px 12px;margin-bottom:9px;background:#fcfcfd;}
 .ask-item.s-open{border-left-color:var(--danger);}
 .ask-item.s-sent{border-left-color:var(--accent);}
 .ask-item.s-done{border-left-color:var(--teal);background:#f6fbfa;}
 .ask-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:7px;}
-.ask-st{font-size:10.5px;font-weight:800;padding:2px 9px;border-radius:11px;white-space:nowrap;}
+.ask-st{font-size:12px;font-weight:800;padding:2px 9px;border-radius:11px;white-space:nowrap;}
 .ask-st.s-open{background:#ffe9e9;color:#a11;}
-.ask-st.s-sent{background:#FFF0C2;color:#8a6a00;}
+.ask-st.s-sent{background:#FFF0C2;color:#735800;}
 .ask-st.s-done{background:rgba(0,167,157,.14);color:#007a72;}
-.ask-meta{font-size:10.5px;color:var(--gray-mid);}
+.ask-meta{font-size:12px;color:var(--gray-mid);}
 .ask-tools{margin-left:auto;display:flex;gap:4px;}
-.ask-tools button{font-size:10px;padding:3px 8px;border-radius:6px;background:var(--gray-bg);color:var(--primary);font-weight:700;}
+.ask-tools button{font-size:12px;padding:3px 8px;border-radius:6px;background:var(--gray-bg);color:var(--primary);font-weight:700;}
 .ask-tools button:hover{background:var(--primary);color:#fff;}
 .ask-tools button.del{color:var(--danger);}
 .ask-tools button.del:hover{background:var(--danger);color:#fff;}
@@ -249,34 +250,34 @@ input,textarea,select{font-family:var(--font);}
 .ask-a{margin-top:7px;padding:7px 10px;background:rgba(0,167,157,.08);border-radius:7px;font-size:12px;line-height:1.55;color:#124;}
 .ask-a b{color:#007a72;}
 .ask-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:7px;}
-.ask-row select,.ask-row input{font-family:var(--font);font-size:11px;padding:4px 7px;border:1.5px solid var(--gray-bg);border-radius:7px;outline:none;}
+.ask-row select,.ask-row input{font-family:var(--font);font-size:12px;padding:4px 7px;border:1.5px solid var(--gray-bg);border-radius:7px;outline:none;}
 .ask-row select:focus,.ask-row input:focus{border-color:var(--accent);}
-.ask-sess{font-size:10.5px;font-weight:700;color:var(--primary);background:var(--gray-bg);border-radius:9px;padding:1px 8px;}
+.ask-sess{font-size:12px;font-weight:700;color:var(--primary);background:var(--gray-bg);border-radius:9px;padding:1px 8px;}
 .kb-wrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;}
-.kb-badge{display:inline-block;margin-left:5px;font-size:10px;font-weight:800;background:var(--danger);color:#fff;border-radius:9px;padding:0 6px;}
-.kb-chip{font-size:11px;font-weight:700;padding:4px 11px;border-radius:13px;background:var(--gray-bg);color:var(--gray-mid);}
+.kb-badge{display:inline-block;margin-left:5px;font-size:12px;font-weight:800;background:var(--danger);color:#fff;border-radius:9px;padding:0 6px;}
+.kb-chip{font-size:12px;font-weight:700;padding:4px 11px;border-radius:13px;background:var(--gray-bg);color:var(--gray-mid);}
 .kb-chip.on{background:var(--primary);color:#fff;}
 .kb-chip:hover{background:var(--accent);color:var(--primary);}
 .kb-empty{padding:28px;text-align:center;color:var(--gray-mid);font-size:13px;}
 .sync-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:9px 14px;border-radius:10px;
   background:#FFF6DC;border:1.5px solid var(--accent);font-size:12px;color:#6b5400;font-weight:600;}
 .sync-bar.bad{background:#fff1f1;border-color:var(--danger);color:#8a1c1c;}
-.sync-bar button{padding:4px 11px;border-radius:7px;background:var(--primary);color:#fff;font-size:11px;font-weight:700;}
+.sync-bar button{padding:4px 11px;border-radius:7px;background:var(--primary);color:#fff;font-size:12px;font-weight:700;}
 .sync-bar button.ghost{background:var(--white);color:var(--primary);border:1.5px solid var(--primary);}
-.card-unsync{display:inline-block;margin-left:8px;font-size:10px;font-weight:800;color:#8a6a00;background:#FFF0C2;
+.card-unsync{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;color:#735800;background:#FFF0C2;
   border-radius:9px;padding:1px 7px;}
 .cp-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
 @media (max-width:860px){.cp-wrap{grid-template-columns:1fr;}}
 .cp-col{border:1.5px solid var(--gray-bg);border-radius:10px;padding:10px 12px;background:#fcfcfd;}
 .cp-head{font-size:12px;font-weight:800;color:var(--primary);margin-bottom:8px;}
 .cp-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;min-height:22px;}
-.cp-chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 7px 3px 10px;border-radius:12px;background:var(--gray-bg);color:var(--primary);}
+.cp-chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 7px 3px 10px;border-radius:12px;background:var(--gray-bg);color:var(--primary);}
 .cp-chip b{font-weight:700;}
-.cp-chip button{font-size:11px;line-height:1;color:var(--danger);padding:0 2px;}
-.cp-empty{font-size:11px;color:var(--gray-mid);font-style:italic;}
-.cp-sug{font-size:10px;font-weight:700;color:var(--teal);margin-left:6px;}
-.mt-src{font-size:11px;color:var(--gray-mid);margin:-4px 0 9px;}
-.mt-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:11px;color:var(--gray-mid);}
+.cp-chip button{font-size:12px;line-height:1;color:var(--danger);padding:0 2px;}
+.cp-empty{font-size:12px;color:var(--gray-mid);font-style:italic;}
+.cp-sug{font-size:12px;font-weight:700;color:var(--teal-dark);margin-left:6px;}
+.mt-src{font-size:12px;color:var(--gray-mid);margin:-4px 0 9px;}
+.mt-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:12px;color:var(--gray-mid);}
 .mt-g{border:1.5px solid var(--gray-bg);border-radius:10px;margin-bottom:9px;overflow:hidden;}
 .mt-g.truoc{border-left:4px solid var(--primary);}
 .mt-g.trong{border-left:4px solid var(--accent);}
@@ -284,98 +285,98 @@ input,textarea,select{font-family:var(--font);}
 .mt-head{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#f7f7fa;cursor:pointer;}
 .mt-head:hover{background:#f0f0f5;}
 .mt-title{font-size:12.5px;font-weight:800;color:var(--primary);}
-.mt-n{margin-left:auto;font-size:10.5px;color:var(--gray-mid);font-weight:700;}
+.mt-n{margin-left:auto;font-size:12px;color:var(--gray-mid);font-weight:700;}
 .mt-body{padding:2px 12px 10px;}
 .mt-g.folded .mt-body{display:none;}
 .mt-i{padding:8px 0;border-top:1px solid #f0f0f3;}
 .mt-i:first-child{border-top:0;}
 .mt-row{display:flex;align-items:flex-start;gap:8px;}
 .mt-cb{width:15px;height:15px;margin-top:2px;accent-color:var(--teal);flex:none;}
-.mt-tx{font-size:12px;line-height:1.5;color:var(--dark);flex:1;}
-.mt-i.done .mt-tx{color:var(--teal);}
-.mt-on{flex:none;font-size:9.5px;font-weight:800;color:#1d4ed8;background:#e5edff;border-radius:9px;padding:1px 6px;white-space:nowrap;}
-.mt-tip-btn{flex:none;font-size:11px;padding:1px 6px;border-radius:6px;background:var(--gray-bg);}
+.mt-tx{font-size:12px;line-height:1.5;color:var(--gray-text);flex:1;}
+.mt-i.done .mt-tx{color:var(--teal-dark);}
+.mt-on{flex:none;font-size:12px;font-weight:800;color:#1d4ed8;background:#e5edff;border-radius:9px;padding:1px 6px;white-space:nowrap;}
+.mt-tip-btn{flex:none;font-size:12px;padding:1px 6px;border-radius:6px;background:var(--gray-bg);}
 .mt-tip-btn:hover{background:var(--accent);}
-.mt-tip{display:none;margin:6px 0 0 23px;padding:7px 10px;background:#FFF8E5;border-left:3px solid var(--accent);border-radius:0 7px 7px 0;font-size:11px;line-height:1.5;color:#6b5400;}
+.mt-tip{display:none;margin:6px 0 0 23px;padding:7px 10px;background:#FFF8E5;border-left:3px solid var(--accent);border-radius:0 7px 7px 0;font-size:12px;line-height:1.5;color:#6b5400;}
 .mt-i.tip-on .mt-tip{display:block;}
 .mt-i.hid{display:none;}
-.btn-mt{padding:4px 10px;border-radius:7px;background:var(--gray-bg);color:var(--primary);font-size:11px;font-weight:700;white-space:nowrap;}
+.btn-mt{padding:4px 10px;border-radius:7px;background:var(--gray-bg);color:var(--primary);font-size:12px;font-weight:700;white-space:nowrap;}
 .btn-mt:hover{background:var(--primary);color:#fff;}
-.tp-progress{margin-left:auto;font-size:11px;font-weight:700;color:var(--teal);}
-.tp-note{font-size:11px;color:var(--gray-mid);margin:-4px 0 10px;}
+.tp-progress{margin-left:auto;font-size:12px;font-weight:700;color:var(--teal-dark);}
+.tp-note{font-size:12px;color:var(--gray-mid);margin:-4px 0 10px;}
 .tp-group{border:1.5px solid var(--gray-bg);border-radius:10px;margin-bottom:9px;overflow:hidden;}
 .tp-head{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#f7f7fa;cursor:pointer;}
 .tp-head:hover{background:#f0f0f5;}
-.tp-caret{font-size:11px;color:var(--gray-mid);width:12px;}
+.tp-caret{font-size:12px;color:var(--gray-mid);width:12px;}
 .tp-title{font-size:12.5px;font-weight:800;color:var(--primary);}
-.tp-n{margin-left:auto;font-size:10.5px;color:var(--gray-mid);font-weight:700;}
+.tp-n{margin-left:auto;font-size:12px;color:var(--gray-mid);font-weight:700;}
 .tp-body{padding:4px 12px 10px;}
 .tp-group.folded .tp-body{display:none;}
 .tp-item{padding:8px 0;border-top:1px solid #f0f0f3;}
 .tp-item:first-child{border-top:0;}
 .tp-row{display:flex;align-items:flex-start;gap:7px;}
 .tp-cb{width:15px;height:15px;margin-top:2px;accent-color:var(--teal);flex:none;}
-.tp-lab{font-size:12px;color:var(--dark);line-height:1.45;flex:1;}
-.tp-item.done .tp-lab{color:var(--teal);}
-.tp-tip-btn{flex:none;font-size:11px;padding:1px 6px;border-radius:6px;background:var(--gray-bg);}
+.tp-lab{font-size:12px;color:var(--gray-text);line-height:1.45;flex:1;}
+.tp-item.done .tp-lab{color:var(--teal-dark);}
+.tp-tip-btn{flex:none;font-size:12px;padding:1px 6px;border-radius:6px;background:var(--gray-bg);}
 .tp-tip-btn:hover{background:var(--accent);}
-.tp-tip{display:none;margin:6px 0 0 22px;padding:7px 10px;background:#FFF8E5;border-left:3px solid var(--accent);border-radius:0 7px 7px 0;font-size:11px;line-height:1.5;color:#6b5400;white-space:pre-line;}
+.tp-tip{display:none;margin:6px 0 0 22px;padding:7px 10px;background:#FFF8E5;border-left:3px solid var(--accent);border-radius:0 7px 7px 0;font-size:12px;line-height:1.5;color:#6b5400;white-space:pre-line;}
 .tp-item.tip-on .tp-tip{display:block;}
 .tp-item textarea{margin:6px 0 0 22px;width:calc(100% - 22px);}
 .int-streams{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0 3px;}
-.int-sc{font-size:11px;font-weight:700;padding:3px 9px;border-radius:12px;background:var(--gray-bg);color:var(--gray-mid);border:1.5px solid transparent;}
-.int-sc i{font-style:normal;opacity:.55;font-size:10px;}
+.int-sc{font-size:12px;font-weight:700;padding:3px 9px;border-radius:12px;background:var(--gray-bg);color:var(--gray-mid);border:1.5px solid transparent;}
+.int-sc i{font-style:normal;opacity:.55;font-size:12px;}
 .int-sc:hover{border-color:var(--primary);}
 .int-sc.on{background:var(--primary);color:#fff;}
 .int-sc.on i{opacity:.75;}
 .rg-tools{margin-left:auto;display:flex;gap:3px;}
 .md-row{margin-bottom:10px;}
-.td-done{flex:none;display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--gray-mid);white-space:nowrap;cursor:pointer;}
+.td-done{flex:none;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--gray-mid);white-space:nowrap;cursor:pointer;}
 .td-done input{width:15px;height:15px;accent-color:var(--teal);}
-.td-done.on{color:var(--teal);}
+.td-done.on{color:var(--teal-dark);}
 .md-in{display:flex;gap:6px;align-items:center;}
 .md-in .form-input{flex:1;}
-.md-open{flex:none;padding:7px 11px;border-radius:8px;background:var(--gray-bg);color:var(--primary);font-size:11px;font-weight:700;white-space:nowrap;}
+.md-open{flex:none;padding:7px 11px;border-radius:8px;background:var(--gray-bg);color:var(--primary);font-size:12px;font-weight:700;white-space:nowrap;}
 .md-open:hover{background:var(--primary);color:#fff;}
 .md-open.off{opacity:.4;pointer-events:none;}
 .md-head{display:flex;align-items:center;gap:8px;margin:14px 0 8px;}
-.md-n{font-weight:700;color:var(--teal);}
+.md-n{font-weight:700;color:var(--teal-dark);}
 .md-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(182px,1fr));gap:10px;}
 .md-card{border:1.5px solid var(--gray-bg);border-radius:10px;overflow:hidden;background:#fcfcfd;}
-.md-thumb{height:104px;background:#f1f1f5 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:24px;color:#b9b9c4;}
+.md-thumb{height:104px;background:#f1f1f5 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--gray-mid);}
 .md-card .md-body{padding:7px 8px;display:flex;flex-direction:column;gap:5px;}
-.md-card input{width:100%;font-family:var(--font);font-size:11px;padding:4px 6px;border:1px solid var(--gray-bg);border-radius:6px;outline:none;}
+.md-card input{width:100%;font-family:var(--font);font-size:12px;padding:4px 6px;border:1px solid var(--gray-bg);border-radius:6px;outline:none;}
 .md-card input:focus{border-color:var(--accent);}
 .md-tools{display:flex;gap:4px;}
-.md-tools button{flex:1;font-size:10px;padding:3px 0;border-radius:6px;background:var(--gray-bg);color:var(--primary);font-weight:700;}
+.md-tools button{flex:1;font-size:12px;padding:3px 0;border-radius:6px;background:var(--gray-bg);color:var(--primary);font-weight:700;}
 .md-tools button:hover{background:var(--primary);color:#fff;}
 .md-tools button.del{color:var(--danger);}
 .md-tools button.del:hover{background:var(--danger);color:#fff;}
-.md-bad{font-size:10px;color:#b45309;}
+.md-bad{font-size:12px;color:#b45309;}
 .md-vprev{display:flex;align-items:center;gap:9px;margin-top:7px;padding:7px;background:var(--gray-bg);border-radius:9px;}
 .md-vprev img{width:104px;height:58px;object-fit:cover;border-radius:6px;}
-.md-vprev span{font-size:11px;color:var(--gray-mid);}
-.tg{display:grid;grid-template-columns:auto auto 1fr;gap:1px 5px;align-items:baseline;font-size:9.5px;line-height:1.4;}
+.md-vprev span{font-size:12px;color:var(--gray-mid);}
+.tg{display:grid;grid-template-columns:auto auto 1fr;gap:1px 5px;align-items:baseline;font-size:12px;line-height:1.4;}
 .tg-k{font-weight:800;color:var(--gray-mid);letter-spacing:.2px;white-space:nowrap;}
-.tg-k.tt{color:var(--teal);}
+.tg-k.tt{color:var(--teal-dark);}
 .tg-m{font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums;white-space:nowrap;}
 .tg-c{color:var(--gray-mid);font-variant-numeric:tabular-nums;white-space:nowrap;}
 .tg-m.over,.tg-c.over{color:var(--danger);}
-.tg-m.wait,.tg-c.wait{color:#b9b9c4;font-weight:600;}
-.tg.big{display:block;font-size:10.5px;padding:5px 7px;background:rgba(43,41,109,0.05);border-radius:5px;}
+.tg-m.wait,.tg-c.wait{color:var(--gray-mid);font-weight:600;}
+.tg.big{display:block;font-size:12px;padding:5px 7px;background:rgba(43,41,109,0.05);border-radius:5px;}
 .tg.big .tgr{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 6px;}
 .tg.big .tgr + .tgr{margin-top:3px;padding-top:3px;border-top:1px solid rgba(43,41,109,.08);}
 .tg.big .tg-k{min-width:48px;}
 .tg.big .tg-c{color:var(--primary);font-weight:600;}
 .tg.big .tg-c.over{color:var(--danger);}
-.tg.big .tg-c.wait{color:#b9b9c4;}
-.sw-chip{font-size:10px;font-weight:700;padding:3px 8px;border-radius:12px;background:var(--gray-bg);color:var(--gray-mid);border:1.5px solid transparent;}
-.sw-chip.done{background:rgba(0,167,157,.12);color:var(--teal);}
+.tg.big .tg-c.wait{color:var(--gray-mid);}
+.sw-chip{font-size:12px;font-weight:700;padding:3px 8px;border-radius:12px;background:var(--gray-bg);color:var(--gray-mid);border:1.5px solid transparent;}
+.sw-chip.done{background:rgba(0,167,157,.12);color:var(--teal-dark);}
 .sw-chip.cur{background:var(--primary);color:#fff;}
 .sw-chip:hover{border-color:var(--primary);}
 
 /* FLOW STRIP */
-.flow-strip{display:flex;gap:6px;align-items:center;padding:6px 14px;background:#fbfbfd;border-bottom:1px solid var(--gray-border);overflow-x:auto;white-space:nowrap;font-size:11px;}
+.flow-strip{display:flex;gap:6px;align-items:center;padding:6px 14px;background:#fbfbfd;border-bottom:1px solid var(--gray-border);overflow-x:auto;white-space:nowrap;font-size:12px;}
 .flow-strip.hidden{display:none;}
 .flow-empty{color:var(--gray-mid);font-style:italic;}
 .flow-item{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:12px;background:var(--white);border:1px solid var(--gray-border);cursor:pointer;flex-shrink:0;}
@@ -383,12 +384,12 @@ input,textarea,select{font-family:var(--font);}
 .flow-item .ft{color:var(--gray-mid);font-variant-numeric:tabular-nums;}
 .flow-item .fn{font-weight:700;color:var(--primary);}
 .flow-item.star{background:var(--star-bg);border-color:var(--star-line);}
-.flow-item.warn{background:#fff1e6;border-color:#e65100;}
+.flow-item.warn{background:#fff1e6;border-color:#b84300;}
 
 /* ===== SESSION TABLE ===== */
 .session-table-wrap{overflow:auto;background:var(--white);width:100%;max-height:calc(100vh - 360px);min-height:240px;}
 .session-table{width:100%;border-collapse:separate;border-spacing:0;min-width:var(--tbl-min,1280px);table-layout:fixed;}
-.session-table th{background:var(--primary);color:var(--white);font-size:11px;font-weight:600;padding:6px 9px;text-align:left;vertical-align:middle;position:sticky;top:0;z-index:20;height:50px;}
+.session-table th{background:var(--primary);color:var(--white);font-size:12px;font-weight:600;padding:6px 9px;text-align:left;vertical-align:middle;position:sticky;top:0;z-index:20;height:50px;}
 .session-table th.member-header{background:var(--primary-light);text-align:center;width:var(--col-w,144px);}
 .session-table th.col-stage{width:134px;left:0;z-index:30;}
 .session-table th.col-time{width:148px;left:134px;z-index:30;}
@@ -398,19 +399,19 @@ input,textarea,select{font-family:var(--font);}
 .session-table td.col-stage{background:var(--gray-bg);position:sticky;left:0;z-index:10;font-weight:600;color:var(--primary);width:134px;}
 .session-table td.col-time{background:#fafafa;position:sticky;left:134px;z-index:10;width:148px;}
 .session-table td.col-questions{background:var(--white);position:sticky;left:282px;z-index:10;width:190px;}
-.session-table tr.dim td{opacity:.62;height:38px;padding:2px 8px;cursor:pointer;}
+.session-table tr.dim td{background:#fafafc;height:38px;padding:2px 8px;cursor:pointer;}
 .session-table tr.dim td.col-stage{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.session-table tr.dim:hover td{opacity:.9;background:#fcfcfe;}
+.session-table tr.dim:hover td{background:#fcfcfe;}
 .session-table tr.dim:hover td.col-stage{background:#f0eff9;}
 .session-table tr.cur td.col-stage{background:#ecebf7;box-shadow:inset 3px 0 0 var(--accent);}
-.stage-compact{font-size:11.5px;font-weight:700;color:var(--primary);line-height:1.35;}
-.time-compact{font-size:11px;color:var(--gray-mid);line-height:1.35;}
-.time-compact b{color:var(--teal);}
+.stage-compact{font-size:12px;font-weight:700;color:var(--primary);line-height:1.35;}
+.time-compact{font-size:12px;color:var(--gray-mid);line-height:1.35;}
+.time-compact b{color:var(--teal-dark);}
 .time-compact b.over{color:var(--danger);}
 .stage-name{font-size:12px;font-weight:700;color:var(--primary);line-height:1.3;}
-.stage-en{font-size:9.5px;color:var(--gray-mid);}
-.stage-result{font-size:9.5px;color:var(--teal);margin-top:3px;line-height:1.35;}
-.btn-here{margin-top:4px;font-size:9.5px;font-weight:700;color:var(--gray-mid);background:transparent;padding:1px 0;}
+.stage-en{font-size:12px;color:var(--gray-mid);}
+.stage-result{font-size:12px;color:var(--teal-dark);margin-top:3px;line-height:1.35;}
+.btn-here{margin-top:4px;font-size:12px;font-weight:700;color:var(--gray-mid);background:transparent;padding:1px 0;}
 .btn-here:hover{color:var(--primary);}
 
 /* TIME CELL */
@@ -418,32 +419,32 @@ input,textarea,select{font-family:var(--font);}
 .time-duration-row{display:flex;align-items:center;gap:4px;}
 .time-duration-input{width:44px;padding:3px 5px;font-size:12px;border:1.5px solid var(--gray-border);border-radius:6px;outline:none;text-align:center;font-weight:600;}
 .time-duration-input:focus{border-color:var(--accent);}
-.time-range-label{font-size:10px;color:var(--primary);font-weight:600;padding:2px 6px;background:rgba(43,41,109,0.08);border-radius:4px;display:inline-block;}
-.time-actual{font-size:10px;color:var(--teal);font-weight:700;}
+.time-range-label{font-size:12px;color:var(--primary);font-weight:600;padding:2px 6px;background:rgba(43,41,109,0.08);border-radius:4px;display:inline-block;}
+.time-actual{font-size:12px;color:var(--teal-dark);font-weight:700;}
 .time-actual.over{color:var(--danger);}
-.time-label{font-size:9.5px;color:var(--gray-mid);}
+.time-label{font-size:12px;color:var(--gray-mid);}
 
 /* QUESTIONS */
 .questions-list{display:flex;flex-direction:column;gap:4px;}
-.question-item{display:flex;align-items:flex-start;gap:4px;background:var(--gray-bg);border-radius:5px;padding:4px 6px;font-size:10.5px;}
+.question-item{display:flex;align-items:flex-start;gap:4px;background:var(--gray-bg);border-radius:5px;padding:4px 6px;font-size:12px;}
 .question-text{flex:1;line-height:1.4;}
 .question-actions{display:flex;gap:2px;flex-shrink:0;}
-.btn-q{width:18px;height:18px;border-radius:4px;font-size:10px;background:transparent;color:var(--gray-mid);display:flex;align-items:center;justify-content:center;}
+.btn-q{width:18px;height:18px;border-radius:4px;font-size:12px;background:transparent;color:var(--gray-mid);display:flex;align-items:center;justify-content:center;}
 .btn-q:hover{background:var(--primary);color:var(--white);}
 .btn-q.del:hover{background:var(--danger);color:var(--white);}
-.btn-add-q,.btn-more-q{font-size:10px;color:var(--teal);font-weight:700;background:transparent;padding:2px 0;display:block;}
+.btn-add-q,.btn-more-q{font-size:12px;color:var(--teal-dark);font-weight:700;background:transparent;padding:2px 0;display:block;}
 .btn-more-q{color:var(--gray-mid);}
 .btn-add-q:hover,.btn-more-q:hover{color:var(--primary);}
-.q-compact{font-size:10px;color:var(--gray-mid);}
+.q-compact{font-size:12px;color:var(--gray-mid);}
 
 /* MEMBER HEADER */
 .mh-l1{display:block;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .mh-l2{display:flex;align-items:center;gap:5px;justify-content:center;line-height:1.25;}
-.mh-tag{font-size:9.5px;opacity:.72;font-weight:700;}
+.mh-tag{font-size:12px;opacity:.72;font-weight:700;}
 .mh-name{font-size:12.5px;font-weight:800;}
-.mh-comp{font-size:9.5px;color:var(--accent);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.mh-stat{font-size:9.5px;display:inline-block;padding:0 6px;border-radius:9px;background:rgba(255,255,255,.16);font-weight:700;flex-shrink:0;}
-.mh-stat.warn{background:#e65100;color:#fff;}
+.mh-comp{font-size:12px;color:var(--accent);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mh-stat{font-size:12px;display:inline-block;padding:0 6px;border-radius:9px;background:rgba(255,255,255,.16);font-weight:700;flex-shrink:0;}
+.mh-stat.warn{background:#b84300;color:#fff;}
 
 /* ===== NOTE CELL ===== */
 td.note-cell{padding:0;width:var(--col-w,144px);}
@@ -451,20 +452,20 @@ td.note-cell{padding:0;width:var(--col-w,144px);}
 tr.cur .note-box{height:var(--active-note-h,180px);}
 .note-view{position:absolute;inset:0;overflow-y:auto;padding:5px 6px;cursor:text;font-size:var(--note-fs);line-height:var(--note-lh);}
 .note-view:hover{background:#fcfcfe;}
-.note-empty{color:#cfcfda;font-size:11px;}
+.note-empty{color:var(--gray-mid);font-size:12px;}
 .nl{display:flex;gap:3px;padding:1px 2px;border-radius:3px;margin-bottom:1px;}
-.nl-t{color:var(--gray-mid);font-size:9.5px;font-variant-numeric:tabular-nums;flex-shrink:0;padding-top:1px;min-width:19px;}
-.nl-i{flex-shrink:0;font-size:9.5px;padding-top:1px;}
+.nl-t{color:var(--gray-mid);font-size:12px;font-variant-numeric:tabular-nums;flex-shrink:0;padding-top:1px;min-width:19px;}
+.nl-i{flex-shrink:0;font-size:12px;padding-top:1px;}
 .nl-x{flex:1;min-width:0;word-break:break-word;}
 .nl.question{background:var(--q-bg);box-shadow:inset 2px 0 0 var(--q-line);}
 .nl.answer{background:var(--a-bg);box-shadow:inset 2px 0 0 var(--a-line);}
 .nl.behavior{background:#fff;box-shadow:inset 2px 0 0 var(--gray-border);}
 .nl.star{background:var(--star-bg)!important;box-shadow:inset 3px 0 0 var(--star-line)!important;}
-.nl-im{display:block;color:#8a6a00;font-size:10.5px;font-style:italic;}
-.nl-im.missing{color:#bda45c;}
-.note-compact{padding:6px;text-align:center;font-size:11px;font-weight:700;color:var(--gray-mid);cursor:pointer;}
+.nl-im{display:block;color:#735800;font-size:12px;font-style:italic;}
+.nl-im.missing{color:#806313;}
+.note-compact{padding:6px;text-align:center;font-size:12px;font-weight:700;color:var(--gray-mid);cursor:pointer;}
 .note-compact .has{color:var(--primary);}
-.note-compact .st{color:var(--star-line);}
+.note-compact .st{color:#7a5500;}
 
 .note-edit{position:absolute;inset:0;}
 .note-hl,.note-ta{position:absolute;inset:0;margin:0;padding:5px 6px;font-family:var(--font);font-size:var(--note-fs);line-height:var(--note-lh);white-space:pre-wrap;word-break:break-word;overflow-wrap:break-word;border:none;}
@@ -474,17 +475,17 @@ tr.cur .note-box{height:var(--active-note-h,180px);}
 .note-hl .hl.answer{background:var(--a-bg);box-shadow:inset 2px 0 0 var(--a-line);}
 .note-hl .hl.star{background:var(--star-bg);box-shadow:inset 3px 0 0 var(--star-line);}
 .note-ta{background:transparent;color:var(--gray-text);outline:none;resize:none;overflow-y:auto;caret-color:var(--primary);z-index:2;}
-.note-hint{position:absolute;right:4px;bottom:2px;font-size:9px;color:var(--gray-mid);background:rgba(255,255,255,.9);padding:0 4px;border-radius:4px;z-index:3;pointer-events:none;}
+.note-hint{position:absolute;right:4px;bottom:2px;font-size:12px;color:var(--gray-mid);background:rgba(255,255,255,.9);padding:0 4px;border-radius:4px;z-index:3;pointer-events:none;}
 
 /* ===== DẢI + THẺ CAN THIỆP ===== */
-.int-strip{display:flex;align-items:center;gap:8px;padding:5px 14px;background:#fffaf2;border-bottom:1px solid var(--gray-border);font-size:11px;overflow-x:auto;white-space:nowrap;}
-.int-strip b{color:#9a6b00;}
-.int-lab{font-weight:800;color:#9a6b00;flex-shrink:0;}
-.btn-int-new{padding:3px 10px;border-radius:12px;background:var(--accent);color:var(--primary);font-size:11px;font-weight:800;flex-shrink:0;}
+.int-strip{display:flex;align-items:center;gap:8px;padding:5px 14px;background:#fffaf2;border-bottom:1px solid var(--gray-border);font-size:12px;overflow-x:auto;white-space:nowrap;}
+.int-strip b{color:#7a5500;}
+.int-lab{font-weight:800;color:#7a5500;flex-shrink:0;}
+.btn-int-new{padding:3px 10px;border-radius:12px;background:var(--accent);color:var(--primary);font-size:12px;font-weight:800;flex-shrink:0;}
 .btn-int-new:hover{background:#f0a800;}
 .int-chip{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:12px;border:1.5px solid var(--gray-border);background:#fff;cursor:pointer;flex-shrink:0;}
 .int-chip:hover{border-color:var(--primary);}
-.int-chip.wait{border-color:#e65100;background:#fff1e6;color:#8a3b00;font-weight:600;}
+.int-chip.wait{border-color:#b84300;background:#fff1e6;color:#8a3b00;font-weight:600;}
 .int-chip.watch{border-color:var(--teal);background:rgba(0,167,157,.08);color:#00756e;font-weight:600;}
 .int-chip.sig{border-color:#e0a500;background:var(--star-bg);color:#7a5d00;}
 .int-empty{color:var(--gray-mid);font-style:italic;}
@@ -493,130 +494,130 @@ tr.cur .note-box{height:var(--active-note-h,180px);}
 .int-head{display:flex;align-items:center;gap:12px;padding:14px 18px 10px;border-bottom:2px solid var(--gray-bg);flex-wrap:wrap;}
 .int-title{font-size:15px;font-weight:800;color:var(--primary);}
 .int-steps{display:flex;align-items:center;gap:4px;margin-left:auto;}
-.int-step{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--gray-mid);background:var(--gray-bg);padding:3px 10px;border-radius:12px;cursor:pointer;}
+.int-step{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--gray-mid);background:var(--gray-bg);padding:3px 10px;border-radius:12px;cursor:pointer;}
 .int-step.on{background:var(--primary);color:#fff;}
-.int-step.ok{background:rgba(0,167,157,.14);color:var(--teal);}
-.int-arrow{color:var(--gray-border);font-size:10px;}
+.int-step.ok{background:rgba(0,167,157,.14);color:var(--teal-dark);}
+.int-arrow{color:var(--gray-border);font-size:12px;}
 .int-body{padding:14px 18px 18px;overflow-y:auto;}
-.int-sec-lab{font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;}
-.int-hint{font-size:11px;color:var(--gray-mid);margin-bottom:8px;}
-.int-group{font-size:10px;font-weight:800;color:var(--gray-mid);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 5px;}
+.int-sec-lab{font-size:12px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;}
+.int-hint{font-size:12px;color:var(--gray-mid);margin-bottom:8px;}
+.int-group{font-size:12px;font-weight:800;color:var(--gray-mid);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 5px;}
 .int-opt{display:flex;align-items:flex-start;gap:8px;padding:7px 11px;border:1.5px solid var(--gray-border);border-radius:8px;margin-bottom:5px;cursor:pointer;font-size:12.5px;line-height:1.4;}
 .int-opt:hover{border-color:var(--primary);background:rgba(43,41,109,.03);}
 .int-opt.sig{border-color:#e0a500;background:var(--star-bg);}
 .int-opt.on{border-color:var(--primary);background:rgba(43,41,109,.08);font-weight:700;}
-.int-opt .st{font-size:9.5px;font-weight:800;color:#fff;background:var(--primary-light);padding:1px 6px;border-radius:9px;flex-shrink:0;margin-top:1px;}
-.int-opt .st.Problem{background:#4F6BD6}.int-opt .st.Group{background:#00A79D}.int-opt .st.Question{background:#8a5cd6}
-.int-opt .st.Action{background:#e07b00}.int-opt .st.Learning{background:#2e7d32}.int-opt .st.Coach{background:#b3005c}
-.int-opt .ef{margin-left:auto;font-size:10px;color:var(--gray-mid);flex-shrink:0;}
-.int-sig-why{font-size:11px;color:#8a3b00;font-weight:600;display:block;}
+.int-opt .st{font-size:12px;font-weight:800;color:#fff;background:var(--primary-light);padding:1px 6px;border-radius:9px;flex-shrink:0;margin-top:1px;}
+.int-opt .st.Problem{background:#4F6BD6}.int-opt .st.Group{background:#00756E}.int-opt .st.Question{background:#8a5cd6}
+.int-opt .st.Action{background:#a85500}.int-opt .st.Learning{background:#2e7d32}.int-opt .st.Coach{background:#b3005c}
+.int-opt .ef{margin-left:auto;font-size:12px;color:var(--gray-mid);flex-shrink:0;}
+.int-sig-why{font-size:12px;color:#8a3b00;font-weight:600;display:block;}
 .int-ta{width:100%;padding:9px 11px;border:1.5px solid var(--gray-border);border-radius:8px;font-size:13px;line-height:1.5;outline:none;resize:vertical;min-height:54px;font-family:var(--font);}
 .int-ta:focus{border-color:var(--primary);}
 .int-quick{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px;}
-.int-quick button{font-size:11px;padding:3px 9px;border-radius:12px;background:var(--gray-bg);color:var(--primary);font-weight:600;}
+.int-quick button{font-size:12px;padding:3px 9px;border-radius:12px;background:var(--gray-bg);color:var(--primary);font-weight:600;}
 .int-quick button:hover{background:var(--primary);color:#fff;}
 .int-say{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border:1.5px solid var(--gray-border);border-radius:8px;margin-bottom:6px;}
 .int-say.done{border-color:var(--teal);background:rgba(0,167,157,.05);}
 .int-say input[type=checkbox]{width:17px;height:17px;accent-color:var(--teal);flex-shrink:0;margin-top:2px;}
 .int-say-c{flex:1;min-width:0;}
-.int-say-k{font-size:9.5px;font-weight:800;color:var(--gray-mid);text-transform:uppercase;letter-spacing:.04em;}
+.int-say-k{font-size:12px;font-weight:800;color:var(--gray-mid);text-transform:uppercase;letter-spacing:.04em;}
 .int-say-t{width:100%;border:none;outline:none;font-size:12.5px;line-height:1.45;font-family:var(--font);resize:none;overflow:hidden;background:transparent;color:var(--gray-text);padding:1px 0;}
 .int-go{width:100%;padding:12px;border-radius:10px;background:var(--danger);color:#fff;font-size:14px;font-weight:800;margin-top:10px;}
-.int-go.watch{background:var(--teal);}
+.int-go.watch{background:var(--teal-dark);}
 .int-next{padding:9px 20px;border-radius:8px;background:var(--primary);color:#fff;font-size:13px;font-weight:700;}
 .int-foot{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:12px;}
 .int-meas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0;}
 .int-meas>div{background:var(--gray-bg);border-radius:8px;padding:9px 11px;}
-.int-meas h5{font-size:10px;font-weight:800;color:var(--gray-mid);text-transform:uppercase;margin-bottom:5px;}
+.int-meas h5{font-size:12px;font-weight:800;color:var(--gray-mid);text-transform:uppercase;margin-bottom:5px;}
 .int-meas .mrow{display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:2px;}
 .int-meas .mrow i{display:block;height:6px;border-radius:3px;background:var(--q-line);}
-.int-meas .msum{font-size:11px;color:var(--gray-mid);margin-top:5px;border-top:1px solid var(--gray-border);padding-top:4px;}
+.int-meas .msum{font-size:12px;color:var(--gray-mid);margin-top:5px;border-top:1px solid var(--gray-border);padding-top:4px;}
 .int-verdict{display:flex;gap:6px;margin:8px 0;}
 .int-verdict button{flex:1;padding:9px;border-radius:8px;font-size:12px;font-weight:700;background:var(--gray-bg);color:var(--gray-mid);border:2px solid transparent;}
-.int-verdict button.on.changed{background:rgba(0,167,157,.14);color:var(--teal);border-color:var(--teal);}
-.int-verdict button.on.partial{background:var(--star-bg);color:#9a6b00;border-color:var(--star-line);}
-.int-verdict button.on.none{background:#fff1e6;color:#8a3b00;border-color:#e65100;}
+.int-verdict button.on.changed{background:rgba(0,167,157,.14);color:var(--teal-dark);border-color:var(--teal);}
+.int-verdict button.on.partial{background:var(--star-bg);color:#7a5500;border-color:var(--star-line);}
+.int-verdict button.on.none{background:#fff1e6;color:#8a3b00;border-color:#b84300;}
 
 /* ===== RECOGNITION PANEL ===== */
 .recog-panel{position:sticky;bottom:0;z-index:50;background:var(--white);border-radius:var(--radius) var(--radius) 0 0;box-shadow:0 -6px 24px rgba(43,41,109,.13);border-top:3px solid var(--accent);margin-top:14px;}
 .recog-head{display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap;cursor:pointer;}
 .recog-title{font-size:13px;font-weight:800;color:var(--primary);display:flex;align-items:center;gap:6px;}
-.recog-count{background:var(--accent);color:var(--primary);font-size:11px;font-weight:800;padding:1px 8px;border-radius:10px;}
+.recog-count{background:var(--accent);color:var(--primary);font-size:12px;font-weight:800;padding:1px 8px;border-radius:10px;}
 .recog-tools{margin-left:auto;display:flex;gap:6px;align-items:center;}
 .recog-seg{display:flex;background:var(--gray-bg);border-radius:8px;padding:2px;}
-.recog-seg button{font-size:11px;font-weight:700;padding:5px 10px;border-radius:6px;background:transparent;color:var(--gray-mid);}
+.recog-seg button{font-size:12px;font-weight:700;padding:5px 10px;border-radius:6px;background:transparent;color:var(--gray-mid);}
 .recog-seg button.on{background:var(--primary);color:#fff;}
-.btn-mini{font-size:11px;font-weight:700;padding:6px 11px;border-radius:8px;background:var(--gray-bg);color:var(--primary);}
+.btn-mini{font-size:12px;font-weight:700;padding:6px 11px;border-radius:8px;background:var(--gray-bg);color:var(--primary);}
 .btn-mini:hover{background:var(--primary);color:#fff;}
 .recog-body{max-height:min(44vh,360px);overflow-y:auto;padding:0 16px 12px;}
 .recog-panel.folded .recog-body{display:none;}
 .rg-person{margin-bottom:12px;}
 .rg-head{display:flex;align-items:baseline;gap:8px;border-bottom:1.5px solid var(--gray-bg);padding-bottom:4px;margin-bottom:6px;}
 .rg-name{font-size:13px;font-weight:800;color:var(--primary);}
-.rg-comp{font-size:11px;color:var(--teal);font-weight:600;}
-.rg-n{margin-left:auto;font-size:11px;color:var(--gray-mid);font-weight:700;}
+.rg-comp{font-size:12px;color:var(--teal-dark);font-weight:600;}
+.rg-n{margin-left:auto;font-size:12px;color:var(--gray-mid);font-weight:700;}
 .rg-item{display:flex;gap:8px;padding:4px 0;border-left:3px solid var(--star-line);padding-left:8px;margin-bottom:4px;background:#fffdf6;border-radius:0 4px 4px 0;cursor:pointer;}
 .rg-item:hover{background:var(--star-bg);}
-.rg-t{font-size:11px;font-weight:800;color:var(--star-line);font-variant-numeric:tabular-nums;flex-shrink:0;min-width:34px;}
+.rg-t{font-size:12px;font-weight:800;color:#7a5500;font-variant-numeric:tabular-nums;flex-shrink:0;min-width:34px;}
 .rg-c{flex:1;min-width:0;}
 .rg-x{font-size:12px;line-height:1.45;}
-.rg-im{font-size:11.5px;color:#7a5d00;font-style:italic;}
-.rg-im.missing{color:#c0aa6b;}
-.rg-kind{font-size:9.5px;color:var(--gray-mid);text-transform:uppercase;letter-spacing:.04em;font-weight:700;flex-shrink:0;}
+.rg-im{font-size:12px;color:#7a5d00;font-style:italic;}
+.rg-im.missing{color:#806313;}
+.rg-kind{font-size:12px;color:var(--gray-mid);text-transform:uppercase;letter-spacing:.04em;font-weight:700;flex-shrink:0;}
 .recog-empty{font-size:12px;color:var(--gray-mid);font-style:italic;padding:6px 0 10px;}
 .is-top{font-size:12.5px;color:var(--gray-text);padding:4px 0 8px;border-bottom:1.5px solid var(--gray-bg);margin-bottom:8px;}
 .is-top b{color:var(--primary);font-size:14px;}
 .is-bars{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;margin-bottom:12px;}
 .is-bars>div{background:var(--gray-bg);border-radius:8px;padding:8px 10px;}
-.is-bars h5{font-size:10px;font-weight:800;color:var(--gray-mid);text-transform:uppercase;margin-bottom:4px;}
-.is-bars .mrow{display:flex;align-items:center;gap:6px;font-size:11.5px;margin-bottom:2px;}
+.is-bars h5{font-size:12px;font-weight:800;color:var(--gray-mid);text-transform:uppercase;margin-bottom:4px;}
+.is-bars .mrow{display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:2px;}
 .is-bars .mrow i{display:block;height:6px;border-radius:3px;background:var(--accent);}
 .is-card{border-left:3px solid var(--teal);background:#f8fdfd;border-radius:0 7px 7px 0;padding:8px 11px;margin-bottom:8px;}
-.is-card.wait{border-left-color:#e65100;background:#fff8f2;}
+.is-card.wait{border-left-color:#b84300;background:#fff8f2;}
 .is-h{font-size:12px;color:var(--gray-text);margin-bottom:4px;}
 .is-pt{font-weight:700;color:var(--primary);}
-.is-rel{color:var(--teal);font-weight:600;}
-.is-wait{color:#e65100;font-weight:800;}
-.is-v{float:right;font-weight:700;font-size:11.5px;}
+.is-rel{color:var(--teal-dark);font-weight:600;}
+.is-wait{color:#b84300;font-weight:800;}
+.is-v{float:right;font-weight:700;font-size:12px;}
 .is-want{font-size:12px;margin-bottom:4px;}
 .is-say{font-size:12px;line-height:1.45;padding:1px 0 1px 8px;border-left:2px solid var(--gray-border);margin:2px 0;}
-.is-k{font-size:9.5px;font-weight:800;color:var(--gray-mid);text-transform:uppercase;letter-spacing:.03em;}
-.is-tick{font-size:9.5px;color:var(--teal);font-weight:700;}
+.is-k{font-size:12px;font-weight:800;color:var(--gray-mid);text-transform:uppercase;letter-spacing:.03em;}
+.is-tick{font-size:12px;color:var(--teal-dark);font-weight:700;}
 .is-fo{font-size:12px;color:#7a5d00;font-style:italic;margin-top:4px;}
 .rg-row{display:grid;grid-template-columns:58px 1fr;gap:2px 10px;font-size:12px;line-height:1.45;}
-.rg-lab{font-size:10px;font-weight:800;color:var(--gray-mid);text-transform:uppercase;letter-spacing:.04em;padding-top:2px;}
+.rg-lab{font-size:12px;font-weight:800;color:var(--gray-mid);text-transform:uppercase;letter-spacing:.04em;padding-top:2px;}
 .rg-val{min-width:0;word-break:break-word;}
 .rg-val.impact{color:#7a5d00;font-style:italic;}
-.rg-val.impact.missing{color:#c0aa6b;}
+.rg-val.impact.missing{color:#806313;}
 .rg-top{display:flex;align-items:center;gap:8px;margin-bottom:3px;flex-wrap:wrap;}
-.rg-badge{font-size:9.5px;font-weight:800;padding:1px 7px;border-radius:9px;background:var(--star-line);color:#fff;text-transform:uppercase;letter-spacing:.04em;}
-.rg-badge.answer{background:var(--teal);} .rg-badge.behavior{background:var(--primary-light);}
+.rg-badge{font-size:12px;font-weight:800;padding:1px 7px;border-radius:9px;background:#7a5500;color:#fff;text-transform:uppercase;letter-spacing:.04em;}
+.rg-badge.answer{background:var(--teal-dark);} .rg-badge.behavior{background:var(--primary-light);}
 .rg-who{font-size:12px;font-weight:800;color:var(--primary);}
-.rg-who small{font-weight:600;color:var(--teal);font-size:10.5px;}
+.rg-who small{font-weight:600;color:var(--teal-dark);font-size:12px;}
 /* THỐNG KÊ */
 .st-table{width:100%;border-collapse:collapse;font-size:12px;}
-.st-table th{background:var(--gray-bg);color:var(--primary);font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;padding:5px 8px;text-align:left;position:sticky;top:0;z-index:2;}
+.st-table th{background:var(--gray-bg);color:var(--primary);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;padding:5px 8px;text-align:left;position:sticky;top:0;z-index:2;}
 .st-table th.num,.st-table td.num{text-align:center;width:66px;}
 .st-table td{padding:4px 8px;border-bottom:1px solid var(--gray-border);vertical-align:middle;line-height:1.35;}
 .st-name{font-weight:800;color:var(--primary);}
-.st-comp{font-size:10.5px;color:var(--teal);font-weight:600;}
+.st-comp{font-size:12px;color:var(--teal-dark);font-weight:600;}
 .st-bar{height:7px;border-radius:4px;background:var(--gray-bg);overflow:hidden;min-width:60px;}
 .st-bar i{display:block;height:100%;background:var(--q-line);border-radius:4px;}
 .st-q{font-weight:800;color:var(--q-line);font-size:14px;}
-.st-pend{font-weight:800;color:#e65100;}
-.st-star{font-weight:800;color:var(--star-line);}
+.st-pend{font-weight:800;color:#b84300;}
+.st-star{font-weight:800;color:#7a5500;}
 .st-mute{color:var(--gray-mid);}
 .st-foot td{background:#f7f7fb;font-weight:800;}
 
 /* AFTER TAB */
 .reflect-item{margin-bottom:14px;}
 .reflect-q{font-size:13px;font-weight:600;color:var(--primary);margin-bottom:5px;display:flex;align-items:flex-start;gap:7px;}
-.reflect-num{width:22px;height:22px;background:var(--primary);color:var(--white);border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.reflect-num{width:22px;height:22px;background:var(--primary);color:var(--white);border-radius:50%;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .card3{border:1.5px solid var(--gray-border);border-radius:8px;padding:12px;margin-bottom:10px;}
 .card3-head{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;}
 .card3-name{font-size:14px;font-weight:800;color:var(--primary);}
-.card3-comp{font-size:11px;color:var(--teal);font-weight:600;}
-.card3-lab{font-size:11px;font-weight:700;color:var(--gray-mid);margin:8px 0 3px;}
+.card3-comp{font-size:12px;color:var(--teal-dark);font-weight:600;}
+.card3-lab{font-size:12px;font-weight:700;color:var(--gray-mid);margin:8px 0 3px;}
 .card3-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 @media(max-width:700px){.card3-grid{grid-template-columns:1fr;}}
 .card3-coach{background:#fffdf6;border-left:3px solid var(--star-line);padding:7px 9px;border-radius:0 6px 6px 0;font-size:12px;line-height:1.5;}
@@ -624,9 +625,9 @@ tr.cur .note-box{height:var(--active-note-h,180px);}
 
 /* ACTION BAR */
 .action-bar{display:flex;gap:8px;justify-content:flex-end;padding:9px 0 4px;flex-wrap:wrap;}
-.btn-save{padding:9px 20px;background:var(--primary);color:var(--white);border-radius:var(--radius);font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;transition:all 0.2s;}
+.btn-save{padding:9px 20px;background:var(--primary);color:var(--white);border-radius:var(--radius);font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;transition:background-color .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s;}
 .btn-save:hover{background:var(--primary-light);}
-.btn-complete{padding:9px 20px;background:var(--teal);color:var(--white);border-radius:var(--radius);font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;}
+.btn-complete{padding:9px 20px;background:var(--teal-dark);color:var(--white);border-radius:var(--radius);font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;}
 .btn-complete:hover{opacity:0.9;}
 .btn-next-tab{padding:9px 20px;background:var(--accent);color:var(--primary);border-radius:var(--radius);font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px;}
 .btn-next-tab:hover{opacity:0.9;}
@@ -637,7 +638,7 @@ tr.cur .note-box{height:var(--active-note-h,180px);}
 .export-title,.delete-title{font-size:17px;font-weight:700;color:var(--primary);margin-bottom:4px;}
 .delete-title{color:var(--danger);text-align:center;}
 .export-note{font-size:12px;color:var(--gray-mid);margin-bottom:16px;}
-.export-option{display:flex;align-items:center;gap:9px;padding:11px 13px;border:1.5px solid var(--gray-border);border-radius:8px;margin-bottom:7px;cursor:pointer;font-size:13px;transition:all 0.2s;}
+.export-option{display:flex;align-items:center;gap:9px;padding:11px 13px;border:1.5px solid var(--gray-border);border-radius:8px;margin-bottom:7px;cursor:pointer;font-size:13px;transition:background-color .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s;}
 .export-option:hover{border-color:var(--primary);}
 .export-option input[type="radio"]{accent-color:var(--primary);}
 .export-date-row{display:flex;gap:9px;margin-top:10px;}
@@ -650,9 +651,9 @@ tr.cur .note-box{height:var(--active-note-h,180px);}
 .end-kpis{display:flex;gap:8px;margin:12px 0;}
 .end-kpis>div{flex:1;background:var(--gray-bg);border-radius:8px;padding:8px;text-align:center;}
 .end-kpis b{display:block;font-size:19px;color:var(--primary);}
-.end-kpis span{font-size:10px;color:var(--gray-mid);}
+.end-kpis span{font-size:12px;color:var(--gray-mid);}
 .end-table{width:100%;border-collapse:collapse;font-size:12px;}
-.end-table th{background:var(--gray-bg);color:var(--primary);font-size:10px;text-transform:uppercase;padding:4px 7px;text-align:left;}
+.end-table th{background:var(--gray-bg);color:var(--primary);font-size:12px;text-transform:uppercase;padding:4px 7px;text-align:left;}
 .end-table td{padding:3px 7px;border-bottom:1px solid var(--gray-border);}
 .end-table .num{text-align:center;width:66px;}
 .end-warn{margin-top:10px;background:#fff1e6;border-left:3px solid #e65100;padding:8px 10px;border-radius:0 6px 6px 0;font-size:12px;color:#8a3b00;}
@@ -664,16 +665,16 @@ tr.cur .note-box{height:var(--active-note-h,180px);}
 .btn-delete-confirm.ready{opacity:1;}
 
 /* HELP */
-.help-bar{display:flex;gap:14px;align-items:center;padding:7px 16px;background:#f7f7fb;border-bottom:1px solid var(--gray-border);font-size:11px;color:var(--gray-mid);flex-wrap:wrap;}
+.help-bar{display:flex;gap:14px;align-items:center;padding:7px 16px;background:#f7f7fb;border-bottom:1px solid var(--gray-border);font-size:12px;color:var(--gray-mid);flex-wrap:wrap;}
 .help-bar b{color:var(--primary);}
-kbd{background:var(--white);border:1px solid var(--gray-border);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-family:var(--font);font-size:10px;font-weight:700;color:var(--primary);}
+kbd{background:var(--white);border:1px solid var(--gray-border);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-family:var(--font);font-size:12px;font-weight:700;color:var(--primary);}
 
 /* TOAST */
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(140px);background:var(--primary);color:var(--white);padding:11px 22px;border-radius:24px;font-size:13px;font-weight:500;z-index:9999;transition:transform 0.3s;white-space:nowrap;box-shadow:var(--shadow-lg);}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(140px);background:var(--primary);color:var(--white);padding:11px 22px;border-radius:24px;font-size:13px;font-weight:500;z-index:9999;transition:transform 0.3s;width:max-content;max-width:min(92vw,640px);text-align:center;box-shadow:var(--shadow-lg);}
 .toast.show{transform:translateX(-50%) translateY(0);}
-.toast.success{background:var(--teal);}
+.toast.success{background:var(--teal-dark);}
 .toast.error{background:var(--danger);}
-.toast.warning{background:#e65100;}
+.toast.warning{background:#b84300;}
 
 /* LOADING */
 .loading-overlay{position:fixed;inset:0;background:rgba(43,41,109,0.6);z-index:9998;display:flex;align-items:center;justify-content:center;}
@@ -689,12 +690,12 @@ kbd{background:var(--white);border:1px solid var(--gray-border);border-bottom-wi
 @media(max-width:600px){
   .app-header{padding:0 14px;height:56px;}
   .app-title-text h1{font-size:13px;}
-  .app-title-text p{font-size:10px;}
+  .app-title-text p{font-size:12px;}
   .app-main{padding:12px;}
-  .status-tab{font-size:11px;padding:6px 8px;}
+  .status-tab{font-size:12px;padding:6px 8px;}
   .form-row{grid-template-columns:1fr;}
   .detail-header{padding:10px 12px;margin:-12px -12px 12px;flex-wrap:wrap;}
-  .tab-btn{font-size:10px;padding:7px 2px;}
+  .tab-btn{font-size:12px;padding:7px 2px;}
   .members-grid{grid-template-columns:1fr 1fr;}
   .session-card{flex-wrap:wrap;padding:11px 12px;}
   .session-card-info{width:100%;}
@@ -703,6 +704,124 @@ kbd{background:var(--white);border:1px solid var(--gray-border);border-bottom-wi
   .btn-save,.btn-next-tab,.btn-complete{width:100%;justify-content:center;padding:13px;}
   .sw-total{margin-left:0;}
 }
+
+/* ===== CHUNG ===== */
+#autosaveDot{white-space:nowrap;}
+.tab-btn small{font-size:12px;font-weight:500;}
+.nl{padding-left:7px;}
+.nl-t{min-width:22px;}
+.session-table tr.dim td.col-stage{white-space:normal;}
+.stage-compact{font-size:12px;line-height:1.3;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+.note-ta:focus-visible{outline:none;}
+.pw-msg{min-height:22px;margin-top:6px;font-size:13px;color:var(--danger);font-weight:600;}
+.home-actions{display:flex;gap:8px;}
+.date-filter{width:100%;}
+.date-filter summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--primary);padding:6px 0;width:max-content;}
+.date-filter .toolbar-row{align-items:flex-end;}
+.bf-steps{display:flex;gap:8px;margin-bottom:12px;}
+.bf-step{flex:1;min-height:44px;padding:8px 12px;border-radius:var(--radius);background:var(--white);border:1.5px solid var(--gray-border);color:var(--gray-mid);font-size:14px;font-weight:700;text-align:left;}
+.bf-step.on{border-color:var(--primary);color:var(--primary);box-shadow:inset 0 -3px 0 var(--accent);}
+.bf-step span{font-weight:500;font-size:12px;color:var(--gray-mid);margin-left:4px;}
+.mob-only{display:none!important;}
+.mob-people{display:flex;gap:6px;overflow-x:auto;padding:6px 10px;border-bottom:1px solid var(--gray-border);background:var(--white);}
+.mob-p{flex:none;min-height:44px;padding:4px 12px;border-radius:10px;background:var(--gray-bg);color:var(--primary);font-size:14px;font-weight:700;border:1.5px solid transparent;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.mob-p.on{background:var(--primary);color:#fff;}
+.mob-p.warn{border-color:#b84300;}
+.mob-p small{font-weight:600;font-size:12px;margin-left:4px;}
+@media (min-width:701px) and (max-width:1100px) and (min-height:501px){
+  .session-table th.col-time,.session-table th.col-questions{left:auto;z-index:20;}
+  .session-table td.col-time,.session-table td.col-questions{position:static;}
+}
+/* ===== ĐIỆN THOẠI: đồng hồ một hàng, mỗi lần một người ===== */
+@media (max-width:700px), (max-height:500px){
+  .mob-only{display:flex!important;}
+  .mob-people.mob-only{display:flex!important;}
+  .desk-only{display:none!important;}
+  input:not([type=checkbox]):not([type=radio]),select,textarea,.form-input,.filter-input,.note-ta,.note-hl{font-size:16px!important;}
+  .note-view{font-size:15px;line-height:1.5;padding:8px 10px;}
+  .note-ta,.note-hl{line-height:1.5;padding:8px 10px;}
+  button,.btn-icon,.sw-btn,.mini-btn,.btn-mini,.btn-q,.sw-chip,.mini-chip,.status-tab,.btn-cancel,.btn-export,summary{min-height:44px;}
+  .btn-icon,.sw-btn,.mini-btn,.btn-q,.fs-btn{min-width:44px;}
+  .checklist-checkbox,.mt-cb,.tp-cb,.td-done input,.int-say input[type=checkbox]{width:26px;height:26px;margin:0;}
+  .checklist-label,.mt-tx,.tp-lab{font-size:15px;}
+  .mt-row,.tp-row,.checklist-top{align-items:center;}
+  .tp-item textarea{margin-left:0;width:100%;}
+  .radio-option{min-height:44px;font-size:15px;}
+  .app-title-text p{display:none;}
+  .app-title-text,.app-header-title{min-width:0;}
+  .app-title-text h1{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .app-logo{width:34px;height:34px;}
+  .header-right{flex:none;gap:6px;}
+  .header-sync{padding:5px 9px;}
+  .home-actions{display:grid;grid-template-columns:repeat(3,1fr);}
+  .home-actions .btn-create{grid-column:1/-1;}
+  .btn-lib{padding:10px 4px;font-size:14px;}
+  .status-tabs{width:100%;}
+  .status-tab{flex:1;padding:6px 4px;font-size:12px;}
+  .filter-search{flex:1 1 100%;}
+  .form-section{padding:14px;}
+  .form-label{font-size:14px;}
+  .detail-header{padding:6px 12px;gap:10px;flex-wrap:nowrap;}
+  .tab-nav{margin-bottom:8px;}
+  .tab-btn{font-size:14px;padding:4px 2px;}
+  .tab-btn br,.tab-btn small,.section-title-note{display:none;}
+  .bf-steps{gap:6px;}
+  .bf-step{padding:6px 8px;text-align:center;}
+  .bf-step span{display:block;margin:0;}
+  .members-grid{grid-template-columns:1fr;}
+  .export-box,.delete-box,.int-box{max-height:92vh;overflow-y:auto;}
+  .export-actions{flex-wrap:wrap;}
+  .is-bars,.int-meas{grid-template-columns:1fr;}
+
+  .sw-bar{gap:8px;padding:6px 10px;flex-wrap:wrap;}
+  .sw-controls .sw-btn:not(#swToggle){display:none;}
+  .sw-time{font-size:22px;min-width:66px;}
+  .sw-clock{display:none;}
+  .sw-info{flex:1;min-width:0;}
+  .sw-stage-name,.sw-stage-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;}
+  .btn-lap{min-height:44px;padding:6px 10px;}
+  #lapKeyHint,#btnHelp,.lap-w{display:none;}
+  .sw-stack .mini-box,.sw-stack .sw-total,.sw-stack .sw-chips,.sw-stack .flow-strip,.sw-stack .int-strip,.sw-stack .help-bar{display:none;}
+  .sw-stack .mini-box.run,.sw-stack .mini-box.done{display:flex;width:100%;flex-direction:row;align-items:center;}
+  .sw-stack:not(.more) .mini-box .mini-presets{display:none;}
+  .sw-stack.more .sw-controls .sw-btn{display:flex;}
+  .sw-stack.more .sw-info{flex:1 1 0;}
+  .sw-bar .mini-box,.sw-bar .sw-total,.sw-bar .sw-chips{order:10;}
+  .sw-stack.more .mini-box,.sw-stack.more .sw-chips{display:flex;width:100%;}
+  .sw-stack.more .sw-total{display:block;margin:0;text-align:left;}
+  .sw-stack.more .int-strip,.sw-stack.more .flow-strip:not(.hidden){display:flex;}
+  .mini-presets{flex-wrap:wrap;}
+
+  .session-table,.session-table tbody,.session-table tr,.session-table td{display:block;width:100%!important;min-width:0;}
+  .session-table thead{display:none;}
+  .session-table td{border-right:none;position:static!important;}
+  .session-table td.col-time,.session-table td.note-cell{display:none;}
+  .session-table td.note-cell.mob-on{display:block;}
+  .session-table tr.cur td.col-stage{border-bottom:none;padding:8px 12px 4px;}
+  .session-table tr.cur td.col-questions{padding:0 12px 6px;background:#ecebf7;box-shadow:inset 3px 0 0 var(--accent);border-bottom:none;}
+  .session-table tr.cur .stage-name{font-size:15px;}
+  .session-table tr.cur .stage-en,.btn-here{display:none;}
+  .question-item{font-size:14px;align-items:center;}
+  .btn-more-q,.btn-add-q{font-size:14px;}
+  .session-table tr.dim{display:flex;border-bottom:1px solid var(--gray-border);}
+  .session-table tr.dim td{border:none;height:44px;display:flex;align-items:center;}
+  .session-table tr.dim td.col-stage{flex:1;background:#fafafc;padding:2px 12px;}
+  .session-table tr.dim td.col-time,.session-table tr.dim td.col-questions,.session-table tr.dim td.note-cell{display:none;}
+  .session-table tr.dim td.note-cell.mob-on{display:flex;width:64px!important;justify-content:center;}
+  .stage-compact{font-size:14px;}
+  .session-table-wrap{min-height:0;}
+  .recog-head{padding:4px 12px;min-height:44px;}
+  .recog-panel.folded .recog-tools>*:not(#recogFoldBtn){display:none;}
+  .recog-panel{margin-top:0;}
+  .recog-seg{flex-wrap:wrap;}
+  .recog-tools{flex-wrap:wrap;}
+  #tabContentDuring .action-bar{flex-direction:row;}
+  #tabContentDuring .action-bar button{flex:1;padding:8px;}
+  body.kb .session-table tr.dim,body.kb .recog-panel,body.kb #tabContentDuring .action-bar,body.kb .session-table td.col-questions{display:none;}
+}
+@media (max-width:700px){.export-date-row{flex-direction:column;}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}
 .hidden{display:none!important;}
 </style>
 </head>
@@ -717,8 +836,8 @@ kbd{background:var(--white);border:1px solid var(--gray-border);border-bottom-wi
     </div>
   </div>
   <div class="header-right">
-    <span id="autosaveDot" style="font-size:11px;opacity:.7;"></span>
-    <span id="syncStatus" class="header-sync sync-ok">✅ Sẵn sàng</span>
+    <span id="autosaveDot" style="font-size:12px;opacity:.7;"></span>
+    <span id="syncStatus" class="header-sync sync-ok" onclick="if(authNeed)openPw()">✅ Sẵn sàng</span>
   </div>
 </header>
 
@@ -727,27 +846,16 @@ kbd{background:var(--white);border:1px solid var(--gray-border);border-bottom-wi
 <!-- HOME -->
 <div id="homeScreen">
   <div class="home-toolbar">
+    <div class="home-actions">
+      <button class="btn-create" onclick="createSession()">＋ Tạo phiên mới</button>
+      <button class="btn-lib" onclick="openKB()" title="Cẩm nang hỏi đáp — gom câu hỏi mọi phiên">❓ Hỏi đáp <span id="kbBadge" class="kb-badge hidden"></span></button>
+      <button class="btn-lib" onclick="openLibrary()">📚 Thư viện</button>
+      <button class="btn-lib" onclick="openBackup()" title="Sao lưu / khôi phục toàn bộ dữ liệu">🗄 Sao lưu</button>
+    </div>
     <div class="toolbar-row">
       <div class="filter-search">
-        <div class="filter-label">🔍 Tìm kiếm (Keyword)</div>
-        <input id="filterKeyword" class="filter-input" type="text" placeholder="Tên KH, mã phiên, tên PP, tên Coach...">
+        <input id="filterKeyword" class="filter-input" type="search" aria-label="Tìm phiên" placeholder="🔍 Tìm tên KH, mã phiên, PP, Coach…">
       </div>
-    </div>
-    <div class="toolbar-row">
-      <div class="filter-date-wrap">
-        <div class="filter-group">
-          <div class="filter-label">📅 Từ ngày (From)</div>
-          <input id="filterDateFrom" class="filter-input" type="date">
-        </div>
-        <div class="filter-group">
-          <div class="filter-label">📅 Đến ngày (To)</div>
-          <input id="filterDateTo" class="filter-input" type="date">
-        </div>
-      </div>
-      <button class="btn-clear" onclick="clearFilters()">🔄 Xoá</button>
-    </div>
-    <div class="toolbar-row">
-      <div class="filter-label" style="align-self:center;white-space:nowrap;">Trạng thái:</div>
       <div class="status-tabs">
         <button class="status-tab active" data-status="all">Tất cả</button>
         <button class="status-tab" data-status="draft">📝 Chuẩn bị</button>
@@ -755,12 +863,22 @@ kbd{background:var(--white);border:1px solid var(--gray-border);border-bottom-wi
         <button class="status-tab" data-status="done">✅ Xong</button>
       </div>
     </div>
-    <div style="display:flex;gap:8px;">
-      <button class="btn-create" onclick="createSession()" style="flex:1">＋ Tạo phiên mới</button>
-      <button class="btn-lib" onclick="openKB()" title="Cẩm nang hỏi đáp — gom câu hỏi mọi phiên">❓ Hỏi đáp <span id="kbBadge" class="kb-badge hidden"></span></button>
-      <button class="btn-lib" onclick="openLibrary()">📚 Thư viện</button>
-      <button class="btn-lib" onclick="openBackup()" title="Sao lưu / khôi phục toàn bộ dữ liệu">🗄 Sao lưu</button>
-    </div>
+    <details class="date-filter" id="dateFilter">
+      <summary>📅 Lọc theo ngày</summary>
+      <div class="toolbar-row">
+        <div class="filter-date-wrap">
+          <div class="filter-group">
+            <label class="filter-label" for="filterDateFrom">Từ ngày</label>
+            <input id="filterDateFrom" class="filter-input" type="date">
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="filterDateTo">Đến ngày</label>
+            <input id="filterDateTo" class="filter-input" type="date">
+          </div>
+        </div>
+        <button class="btn-clear" onclick="clearFilters()">Bỏ mọi bộ lọc</button>
+      </div>
+    </details>
   </div>
   <div id="syncBar" class="sync-bar hidden"></div>
   <div id="sessionList" class="session-list"></div>
@@ -844,7 +962,8 @@ kbd{background:var(--white);border:1px solid var(--gray-border);border-bottom-wi
 
   <!-- TAB BEFORE -->
   <div id="tabContentBefore">
-    <div class="form-section">
+    <div class="bf-steps" id="bfSteps"></div>
+    <div class="form-section" data-step="1">
       <div class="section-title">📋 Thông tin phiên <span class="section-title-note">Mã tự sinh</span></div>
       <div class="form-row">
         <div class="form-col">
@@ -888,12 +1007,12 @@ kbd{background:var(--white);border:1px solid var(--gray-border);border-bottom-wi
         <input type="text" id="b_location" class="form-input" placeholder="Địa chỉ hoặc link họp online">
       </div>
     </div>
-    <div class="form-section">
+    <div class="form-section" data-step="2">
       <div class="section-title">✅ Checklist chuẩn bị <span class="section-title-note">Before Session Checklist</span></div>
       <div id="checklistBeforeList"></div>
     </div>
 
-    <div class="form-section">
+    <div class="form-section" data-step="2">
       <div class="section-title">🧭 Lưu ý của Thầy <span class="section-title-note">Kinh nghiệm tiến hành phiên AL</span>
         <span class="tp-progress" id="mtProgress"></span></div>
       <div class="mt-src">Nguyễn Duy Minh · <i>Tips for AL Demo</i> · V01 05.2024 · PALC Mentoring — 37 điểm, chia theo trước · trong · sau phiên.</div>
@@ -905,7 +1024,7 @@ kbd{background:var(--white);border:1px solid var(--gray-border);border-bottom-wi
       <div id="mentorTipsList"></div>
     </div>
 
-    <div class="form-section">
+    <div class="form-section" data-step="1">
       <div class="section-title">🎯 Năng lực thực hành đề xuất <span class="section-title-note">Proposed Leadership Competencies</span>
         <span class="tp-progress" id="cpCount"></span></div>
       <div class="tp-note">Hai bên cùng đề xuất trước phiên. Vào phiên, danh sách này hiện lên đầu bảng chọn năng lực cho từng người.</div>
@@ -927,7 +1046,7 @@ kbd{background:var(--white);border:1px solid var(--gray-border);border-bottom-wi
       </div>
     </div>
 
-    <div class="form-section">
+    <div class="form-section" data-step="3">
       <div class="section-title">🎤 Chuẩn bị dẫn giảng <span class="section-title-note">Quy trình dẫn giảng trong AL — 5T</span>
         <span class="tp-progress" id="tpProgress"></span></div>
       <div class="tp-note">Soạn sẵn lời sẽ nói cho từng mục. Bấm <b>💡</b> để xem lại ghi chú gốc của thầy.</div>
@@ -937,7 +1056,7 @@ kbd{background:var(--white);border:1px solid var(--gray-border);border-bottom-wi
     <div class="action-bar">
       <button class="btn-save" onclick="saveSession()">💾 Lưu</button>
       <button class="btn-export" onclick="exportBeforePDF()" title="Bản kế hoạch phiên để gửi đối tác — không kèm phần soạn dẫn giảng riêng của coach">📄 Xuất PDF gửi đối tác</button>
-      <button class="btn-next-tab" onclick="saveAndSwitchTab('during')">Trong phiên →</button>
+      <button class="btn-next-tab" id="bfNext" onclick="bfNext()"></button>
     </div>
   </div>
 
@@ -990,7 +1109,8 @@ kbd{background:var(--white);border:1px solid var(--gray-border);border-bottom-wi
           <span class="sw-stage-name" id="swStageName">—</span>
           <span class="sw-stage-meta" id="swStageMeta"></span>
         </div>
-        <button class="btn-lap" onclick="lapStage()">⏱ Chốt bước <span style="opacity:.6" id="lapKeyHint">(Alt+↵)</span></button>
+        <button class="sw-btn mob-only" id="swMore" onclick="toggleSwMore()" aria-label="Mở thêm: hẹn giờ, các bước, can thiệp" style="order:9">⋯</button>
+        <button class="btn-lap" onclick="lapStage()">⏱ Chốt<span class="lap-w"> bước</span> <span style="opacity:.6" id="lapKeyHint">(Alt+↵)</span></button>
 
         <div class="mini-box" id="miniBox">
           <div class="mini-top">
@@ -1013,12 +1133,12 @@ kbd{background:var(--white);border:1px solid var(--gray-border);border-bottom-wi
           <span style="flex:1"></span>
           <span class="fs-group">
             <button class="btn-mini fs-btn" onclick="stepNoteFs(-1)" title="Chữ nhỏ hơn">A⁻</button>
-            <button class="btn-mini fs-btn" onclick="resetNoteFs()" id="fsLabel" title="Cỡ chữ ô ghi chú">11</button>
+            <button class="btn-mini fs-btn" onclick="resetNoteFs()" id="fsLabel" title="Cỡ chữ ô ghi chú">13</button>
             <button class="btn-mini fs-btn" onclick="stepNoteFs(1)" title="Chữ to hơn">A⁺</button>
           </span>
-          <button class="btn-mini" onclick="toggleHelp()" id="btnHelp" style="padding:2px 9px;font-size:10px;">⌨ ? @ =</button>
-          <button class="btn-mini" onclick="toggleQCol()" id="btnQCol" style="padding:2px 9px;font-size:10px;">Ẩn cột câu hỏi</button>
-          <button class="btn-mini" onclick="openMtModal()" title="Lưu ý của Thầy — phần Trong phiên" style="padding:2px 9px;font-size:10px;">🧭 Lưu ý Thầy</button>
+          <button class="btn-mini" onclick="toggleHelp()" id="btnHelp" style="padding:2px 9px;font-size:12px;">⌨ ? @ =</button>
+          <button class="btn-mini" onclick="toggleQCol()" id="btnQCol" style="padding:2px 9px;font-size:12px;">Ẩn cột câu hỏi</button>
+          <button class="btn-mini" onclick="openMtModal()" title="Lưu ý của Thầy — phần Trong phiên" style="padding:2px 9px;font-size:12px;">🧭 Lưu ý Thầy</button>
         </div>
       </div>
 
@@ -1029,6 +1149,7 @@ kbd{background:var(--white);border:1px solid var(--gray-border);border-bottom-wi
         <span style="margin-left:auto" id="helpKeys"></span>
       </div>
 
+      <div class="mob-people mob-only" id="mobPeople" onmousedown="event.preventDefault()"></div>
       <div class="flow-strip" id="flowStrip"></div>
       <div class="int-strip" id="intStrip"></div>
       </div><!-- /sw-stack -->
@@ -1116,7 +1237,7 @@ kbd{background:var(--white);border:1px solid var(--gray-border);border-bottom-wi
           <label class="form-label">Số giờ coaching (Hours)</label>
           <input type="text" inputmode="decimal" id="a_hours" class="form-input" placeholder="VD: 1.5 — gõ dấu chấm hoặc phẩy đều được"
             oninput="markDirty()" onblur="this.value=fmtHours(this.value)">
-          <div id="a_hours_warn" class="hidden" style="margin-top:4px;font-size:11px;color:#b45309;"></div>
+          <div id="a_hours_warn" class="hidden" style="margin-top:4px;font-size:12px;color:#b45309;"></div>
         </div>
       </div>
       <div class="form-full">
@@ -1274,6 +1395,21 @@ kbd{background:var(--white);border:1px solid var(--gray-border);border-bottom-wi
     <div id="mtModalBody" style="margin-top:10px;"></div>
     <div class="export-actions"><button class="btn-cancel" onclick="closeMtModal()">Đóng</button></div>
   </div>
+</div>
+
+<!-- MẬT KHẨU -->
+<div id="pwModal" class="export-modal hidden">
+  <form class="export-box" onsubmit="event.preventDefault();submitPw()">
+    <div class="export-title">🔐 Nhập mật khẩu</div>
+    <div class="export-note">Mật khẩu bạn đặt trong Google Sheet, menu 🔐 AL. Mỗi máy chỉ nhập một lần.</div>
+    <label class="form-label" for="pwInput">Mật khẩu</label>
+    <input type="password" id="pwInput" class="form-input" autocomplete="current-password">
+    <div id="pwMsg" class="pw-msg" role="alert"></div>
+    <div class="export-actions">
+      <button type="button" class="btn-cancel" onclick="closePw()">Để sau, dùng dữ liệu trong máy</button>
+      <button type="submit" class="btn-export" id="pwBtn">Mở</button>
+    </div>
+  </form>
 </div>
 
 <!-- BACKUP MODAL -->
@@ -1449,7 +1585,9 @@ let autosaveTimer = null;
 let dirty = false;
 let activeTab = 'before';
 
-const esc = v => String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const esc = v => String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+/* Đưa mã vào onclick="f('…')": thoát ký tự của chuỗi JS trước, rồi mới thoát HTML */
+const jsq = v => esc(String(v==null?'':v).replace(/[^\p{L}\p{N}_.\- ]/gu, c => '\\u{' + c.codePointAt(0).toString(16) + '}'));
 
 // ============================================================
 // ====== BỘ ĐỌC GHI CHÚ:  ?   @   =
@@ -1536,7 +1674,7 @@ function renderHighlight(raw){
   const p = parseNote({raw, stamps:[]});
   return p.lines.map(l =>
     `<span class="hl ${l.empty?'':l.kind}${l.star?' star':''}">${esc(l.raw) || '​'}</span>`
-  ).join('\n');
+  ).join('');                              // span đã là khối; thêm xuống dòng sẽ làm màu nền lệch khỏi chữ
 }
 
 // ============================================================
@@ -1595,6 +1733,10 @@ function swStart(t){
     if(!t.clockStart) t.clockStart = new Date(Date.now() - (Number(t.accum)||0)*1000).toISOString();
   }
   t.running = true;
+  if(currentSession.status === 'draft'){      // chạy đồng hồ mới là "đang diễn ra"
+    currentSession.status = 'in_progress';
+    document.getElementById('detailStatusText').textContent = ST_LABEL.in_progress;
+  }
 }
 function swToggle(){
   const t = swState();
@@ -1870,18 +2012,21 @@ function renderSw(){
   if(tr) tr.innerHTML = stageTimeGrid(i, true);
   document.getElementById('swStageName').textContent = st.id + ' — ' + st.name;
   document.getElementById('swStageMeta').innerHTML =
+    MOB.matches ? `<b class="${over?'over':''}">${inStage}</b> / ${plan} phút` :
     `dự kiến ${plan}′ · đã <b class="${over?'over':''}">${inStage}′</b>` + (over ? ` · vượt ${inStage-plan}′` : '');
   const ti = document.getElementById('swTotalInput');
   if(ti && document.activeElement !== ti) ti.value = totalPlan;
   document.getElementById('swLeft').innerHTML =
     `còn <b style="color:var(--primary)">${Math.max(0, totalPlan-elapsedMin)}′</b>`;
 
-  document.getElementById('swStageChips').innerHTML = r.stages.map((s,k) => {
+  const chips = r.stages.map((s,k) => {
     const done = r.lapAt && r.lapAt[k] != null;
     const cls = k===i ? 'cur' : (done ? 'done' : '');
     const lbl = done ? `${s.id}✓${s.time_actual||0}′` : `${s.id} ${s.duration||0}′`;
     return `<button class="sw-chip ${cls}" onclick="setActiveStage(${k})" title="${esc(s.name)}">${lbl}</button>`;
   }).join('');
+  const box = document.getElementById('swStageChips');        // chỉ dựng lại khi khác, để cú bấm không rơi vào nút vừa bị thay
+  if(box._h !== chips){ box._h = chips; box.innerHTML = chips; }
 }
 
 // ============================================================
@@ -1974,17 +2119,36 @@ function libSaveOffline(){
   try { localStorage.setItem('al_library_v1', JSON.stringify(LIB)); } catch(e){}
 }
 
+/* Bản đã khớp với Sheet lần gần nhất: {id: nội dung}. Mục nào khác bản này là mục máy này vừa sửa,
+   chỉ gửi đúng những mục đó, không ghi đè thư viện của máy khác. */
+const LS_LIBSYNC = 'al_library_sync';
+const libKey = x => JSON.stringify([x.type,x.name,x.stream||'',x.what||'',x.so_what||'',x.now_what||'',x.stages||'',x.origin||'',!!x.hidden,Number(x.used)||0,Number(x.ok)||0,x.note||'']);
+const libAll = () => LIB.competencies.concat(LIB.interventions);
+function libSnap(){ try { return JSON.parse(localStorage.getItem(LS_LIBSYNC) || 'null'); } catch(e){ return null; } }
+function libDirty(){
+  const snap = libSnap();
+  if(!snap) return libAll().filter(x => x.origin === 'custom' || x.origin === 'edited');   // lần đầu lên bản mới
+  return libAll().filter(x => snap[x.id] !== libKey(x));
+}
 async function libLoad(){
   libLoadOffline();
   try {
     const res = await apiGet('get_library');
     if(res && res.status === 'success' && res.library){
-      const nServer = (res.library.competencies||[]).length + (res.library.interventions||[]).length;
+      const lanDau = !libSnap(), cho = libDirty();
+      const coTren = {}, snap = {};
+      (res.library.competencies||[]).concat(res.library.interventions||[]).forEach(x => coTren[x.id] = 1);
       LIB = mergeLibrary(res.library);
+      libAll().forEach(x => { if(coTren[x.id]) snap[x.id] = libKey(x); });
+      cho.forEach(x => {                       // sửa lúc mất mạng thì giữ, không để bản Sheet đè
+        if(lanDau && coTren[x.id]) return;
+        const k = x.type === 'competency' ? 'competencies' : 'interventions';
+        const i = LIB[k].findIndex(y => y.id === x.id);
+        if(i >= 0) LIB[k][i] = x; else LIB[k].push(x);
+      });
+      lsSet(LS_LIBSYNC, JSON.stringify(snap));
       libSaveOffline();
-      // Sheet thiếu mục so với bộ hiện tại (lần đầu, hoặc app vừa bổ sung điểm mới) -> đẩy lên luôn
-      if(nServer !== LIB.competencies.length + LIB.interventions.length) libPush();
-      setLibStatus('ok');
+      if(libDirty().length) await libPush(); else setLibStatus('ok');
     } else setLibStatus('local');
   } catch(e){ setLibStatus('local'); }
   renderLibraryScreen();
@@ -1992,10 +2156,12 @@ async function libLoad(){
 
 async function libPush(){
   libSaveOffline();
-  try {
-    const res = await apiPost({ action:'save_library', library: LIB });
-    setLibStatus(res && res.status === 'success' ? 'ok' : 'local');
-  } catch(e){ setLibStatus('local'); }
+  const items = libDirty();
+  if(!items.length){ setLibStatus('ok'); return; }
+  const gui = {}; items.forEach(x => gui[x.id] = libKey(x));
+  const res = await trySend(() => ({ action:'merge_library', items }));
+  if(res){ lsSet(LS_LIBSYNC, JSON.stringify(Object.assign(libSnap() || {}, gui))); }
+  setLibStatus(res ? 'ok' : 'local');
 }
 function libSaveSoon(){
   libSaveOffline();
@@ -2018,7 +2184,7 @@ function libAddComp(name, fromSession){
   name = String(name||'').trim();
   if(!name) return null;
   const exist = LIB.competencies.find(c => noAccent(c.name) === noAccent(name));
-  if(exist){ exist.hidden = false; libSaveSoon(); return exist; }
+  if(exist){ if(exist.origin === 'removed') libUndelete(exist.id); exist.hidden = false; libSaveSoon(); return exist; }
   const t = nowISO();
   const it = { type:'competency', id:'c_'+slugId(name)+'_'+Date.now().toString(36).slice(-4),
     name, stream:'', what:'', so_what:'', now_what:'', stages:'', origin:'custom',
@@ -2116,7 +2282,7 @@ function kbCopyOpen(){
   const list = kbAll().filter(x => x.it.st !== 'done');
   if(!list.length){ showToast('Không còn câu nào chưa giải đáp','success'); return; }
   list.sort((a,b) => String(a.S.session_id).localeCompare(String(b.S.session_id)));
-  const lines = ['CÂU HỎI CẦN NHỜ THẦY GIẢI ĐÁP', 'Toma Nhưỡng · ' + dateVN(new Date().toISOString().slice(0,10)), ''];
+  const lines = ['CÂU HỎI CẦN NHỜ THẦY GIẢI ĐÁP', 'Toma Nhưỡng · ' + dateVN(todayStr()), ''];
   let n = 0;
   list.forEach(({it, S}) => {
     n++;
@@ -2176,21 +2342,16 @@ function libDelete(id){
        'Xoá hẳn sẽ mất phần thống kê đó. Nên ẩn đi thay vì xoá.\n\nVẫn xoá hẳn?')) return;
   } else if(!confirm('Xoá "' + it.name + '" khỏi thư viện?')) return;
 
-  if(it.origin === 'custom'){
-    // mục của mình -> xoá hẳn khỏi danh sách
-    ['competencies','interventions'].forEach(k => {
-      const i = LIB[k].findIndex(x => x.id === id); if(i >= 0) LIB[k].splice(i,1);
-    });
-  } else {
-    // mục mặc định -> đánh dấu đã xoá để lần mở sau không mọc lại
-    it.origin = 'removed'; it.hidden = true; it.updated_at = nowISO();
-  }
+  // để lại dấu "đã xoá" cho mọi loại mục: máy khác biết mà xoá theo, lần mở sau không mọc lại
+  it.origin = 'removed'; it.hidden = true; it.updated_at = nowISO();
   libEditing = null; libSaveSoon(); renderLibraryScreen();
   showToast('🗑 Đã xoá khỏi thư viện', 'success');
 }
 function libUndelete(id){
   const it = libFind(id); if(!it) return;
-  it.origin = 'default'; it.hidden = false; it.updated_at = nowISO();
+  const goc = seedLibrary();
+  it.origin = goc.competencies.concat(goc.interventions).some(x => x.id === id) ? 'default' : 'custom';
+  it.hidden = false; it.updated_at = nowISO();
   libSaveSoon(); renderLibraryScreen();
   showToast('↩ Đã khôi phục', 'success');
 }
@@ -2257,11 +2418,11 @@ function renderLibraryScreen(){
         ${x.stream?`<span class="lib-badge">${esc(x.stream)}</span>`:''}
         <span class="lib-use">${use}</span>
         <span class="lib-acts">${ x.origin==='removed'
-          ? `<button class="btn-mini" onclick="libUndelete('${x.id}')">↩ Khôi phục</button>`
-          : `<button class="btn-mini" onclick="libToggleEdit('${x.id}')">${editing?'▴ đóng':'✎ sửa'}</button>
-             ${x.origin==='edited'?`<button class="btn-mini" onclick="libRestore('${x.id}')" title="Về bản gốc">↩ gốc</button>`:''}
-             <button class="btn-mini" onclick="libToggleHide('${x.id}')">${x.hidden?'↩ hiện lại':'⊘ ẩn'}</button>
-             <button class="btn-mini" style="color:var(--danger)" onclick="libDelete('${x.id}')">🗑 xoá</button>` }
+          ? `<button class="btn-mini" onclick="libUndelete('${jsq(x.id)}')">↩ Khôi phục</button>`
+          : `<button class="btn-mini" onclick="libToggleEdit('${jsq(x.id)}')">${editing?'▴ đóng':'✎ sửa'}</button>
+             ${x.origin==='edited'?`<button class="btn-mini" onclick="libRestore('${jsq(x.id)}')" title="Về bản gốc">↩ gốc</button>`:''}
+             <button class="btn-mini" onclick="libToggleHide('${jsq(x.id)}')">${x.hidden?'↩ hiện lại':'⊘ ẩn'}</button>
+             <button class="btn-mini" style="color:var(--danger)" onclick="libDelete('${jsq(x.id)}')">🗑 xoá</button>` }
         </span>
       </div>`;
     if(x.type === 'intervention' && !editing){
@@ -2272,16 +2433,16 @@ function renderLibraryScreen(){
     h += `<div class="lib-meta">${x.stages?`bước ${esc(x.stages)} · `:''}${x.from_session?`từ phiên ${esc(x.from_session)} · `:''}thêm ${String(x.created_at||'').slice(0,10)}</div>`;
     if(editing){
       h += `<div class="lib-edit">
-        <label>Tên</label><input value="${esc(x.name)}" oninput="libField('${x.id}','name',this.value)">`;
+        <label>Tên</label><input value="${esc(x.name)}" oninput="libField('${jsq(x.id)}','name',this.value)">`;
       if(x.type === 'intervention'){
-        h += `<label>Luồng</label><select onchange="libField('${x.id}','stream',this.value)">
+        h += `<label>Luồng</label><select onchange="libField('${jsq(x.id)}','stream',this.value)">
             ${STREAMS.map(st => `<option ${x.stream===st?'selected':''}>${esc(st)}</option>`).join('')}</select>
-          <label>Hay gặp ở bước (A,B,C…)</label><input value="${esc(x.stages)}" oninput="libField('${x.id}','stages',this.value)">
-          <label>What — tạo nhận thức</label><textarea oninput="libField('${x.id}','what',this.value)">${esc(x.what)}</textarea>
-          <label>So what — tạo ý nghĩa</label><textarea oninput="libField('${x.id}','so_what',this.value)">${esc(x.so_what)}</textarea>
-          <label>Now what — định hướng hành động</label><textarea oninput="libField('${x.id}','now_what',this.value)">${esc(x.now_what)}</textarea>`;
+          <label>Hay gặp ở bước (A,B,C…)</label><input value="${esc(x.stages)}" oninput="libField('${jsq(x.id)}','stages',this.value)">
+          <label>What — tạo nhận thức</label><textarea oninput="libField('${jsq(x.id)}','what',this.value)">${esc(x.what)}</textarea>
+          <label>So what — tạo ý nghĩa</label><textarea oninput="libField('${jsq(x.id)}','so_what',this.value)">${esc(x.so_what)}</textarea>
+          <label>Now what — định hướng hành động</label><textarea oninput="libField('${jsq(x.id)}','now_what',this.value)">${esc(x.now_what)}</textarea>`;
       }
-      h += `<label>Ghi chú riêng</label><textarea oninput="libField('${x.id}','note',this.value)">${esc(x.note)}</textarea></div>`;
+      h += `<label>Ghi chú riêng</label><textarea oninput="libField('${jsq(x.id)}','note',this.value)">${esc(x.note)}</textarea></div>`;
     }
     return h + '</div>';
   }).join('');
@@ -2290,16 +2451,55 @@ function renderLibraryScreen(){
 // ============================================================
 // API
 // ============================================================
-async function apiGet(action){
-  const res = await fetch(API_URL + '?action=' + action);
-  return await res.json();
-}
+const APP_VERSION = '2.0 · 26/12/2026';
+/* Mật khẩu nhớ trên từng máy. Máy chủ kiểm mật khẩu ở MỌI lệnh. */
+const LS_PW = 'al_pw';
+let authNeed = '';            // lý do phải nhập mật khẩu ('' = không cần)
+let lastErr = '';             // lời báo lỗi gần nhất của máy chủ
+function getPw(){ try { return localStorage.getItem(LS_PW) || ''; } catch(e){ return ''; } }
+
 async function apiPost(body){
-  const res = await fetch(API_URL, {
-    method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body: JSON.stringify(body)
-  });
-  return await res.json();
+  const ctl = new AbortController();
+  const hen = setTimeout(() => ctl.abort(), 60000);     // treo quá 1 phút coi như hỏng, sẽ gửi lại
+  try {
+    const res = await fetch(API_URL, {
+      method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(Object.assign({pw: getPw()}, body)), signal: ctl.signal
+    });
+    const d = await res.json();
+    if(d && (d.code === 'AUTH' || d.code === 'NO_PASSWORD')){
+      authNeed = d.message || 'Cần nhập mật khẩu.';
+      setSyncStatus('auth'); renderSyncBar();
+    } else if(d && d.status === 'success' && authNeed){ authNeed = ''; renderSyncBar(); }
+    return d;
+  } finally { clearTimeout(hen); }
+}
+const apiGet = action => apiPost({action});
+
+/* ---------- Hộp nhập mật khẩu ---------- */
+function openPw(){
+  document.getElementById('pwMsg').textContent = getPw() ? authNeed : '';
+  document.getElementById('pwInput').value = '';
+  document.getElementById('pwModal').classList.remove('hidden');
+  setTimeout(() => document.getElementById('pwInput').focus(), 40);
+}
+function closePw(){ document.getElementById('pwModal').classList.add('hidden'); }
+async function submitPw(){
+  const v = document.getElementById('pwInput').value.trim();
+  const msg = document.getElementById('pwMsg'), btn = document.getElementById('pwBtn');
+  if(!v){ msg.textContent = 'Hãy nhập mật khẩu.'; return; }
+  const cu = getPw();
+  btn.disabled = true; msg.textContent = 'Đang kiểm tra…';
+  lsSet(LS_PW, v);
+  let d = null;
+  try { d = await apiPost({action:'ping'}); } catch(e){}
+  btn.disabled = false;
+  if(d && d.status === 'success'){
+    closePw(); showToast('🔓 Đã mở khoá máy chủ', 'success');
+    libLoad(); loadData(); return;
+  }
+  if(d) lsSet(LS_PW, cu);
+  msg.textContent = d ? (d.message || d.error || 'Máy chủ chưa phải bản mới.') : 'Chưa gọi được máy chủ. App giữ mật khẩu này và sẽ thử lại khi có mạng.';
 }
 
 // ============================================================
@@ -2314,12 +2514,14 @@ if('serviceWorker' in navigator && location.protocol.indexOf('http') === 0){
 document.addEventListener('DOMContentLoaded', () => {
   setupFilterListeners();
   setupHotkeys();
+  ['input','change'].forEach(ev => document.getElementById('detailScreen').addEventListener(ev, autoDirty));
   applyNoteFs();
   libLoad();
   loadData();
 });
 
 window.addEventListener('beforeunload', e => {
+  if(currentSession && dirty) commitLocal();
   if(dirty || queueCount()){ e.preventDefault(); e.returnValue = ''; }
 });
 
@@ -2329,7 +2531,19 @@ async function loadData(){
   await pullFromServer();
   renderHome(); renderSyncBar();
   if(queueCount()) flushQueue(true);      // mở app lên là gửi nốt những gì còn tồn
+  if(authNeed && !currentSession) openPw();
 }
+/* Gõ ở BẤT KỲ ô nào trong phiên cũng được tự lưu, không cần nhớ gắn riêng từng ô */
+function autoDirty(e){
+  const t = e.target;
+  if(!currentSession || !t.matches || !t.matches('input,textarea,select')) return;
+  if(t.classList.contains('mini-custom') || t.readOnly) return;
+  markDirty();
+  if(t.type === 'checkbox' && activeTab === 'before') renderBfSteps();
+}
+/* Khoá màn hình, chuyển app, đóng tab: cất ngay xuống máy */
+document.addEventListener('visibilitychange', () => { if(document.hidden && currentSession && dirty) saveSession(true); });
+window.addEventListener('pagehide', () => { if(currentSession && dirty) commitLocal(); });
 // Ô ngày/giờ từ Google Sheet có thể về dạng "2026-10-07T17:00:00.000Z".
 // Đổi lại theo múi giờ của máy để ra đúng ngày, nếu không ô ngày sẽ trống
 // rồi lần lưu sau ghi đè thành rỗng.
@@ -2363,6 +2577,7 @@ function parseHours(v){
   return (isFinite(n) && n >= 0 && n <= 24) ? n : null;
 }
 function fmtHours(v){ const n = parseHours(v); return n == null ? '' : String(n); }
+function todayStr(){ const d = new Date(); return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()); }
 function dateVN(v){ const x = toDateStr(v); if(!x) return '';
   const m = x.match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? m[3]+'/'+m[2]+'/'+m[1] : x; }
 function normSession(s){
@@ -2430,38 +2645,76 @@ function queueGet(){
   return q && typeof q === 'object' ? q : {};
 }
 function queueSet(q){ lsSet(LS_Q, JSON.stringify(q)); renderSyncBar(); }
-function queueAdd(id, op){ const q = queueGet(); q[id] = {op, at: Date.now()}; queueSet(q); }
-function queueDel(id){ const q = queueGet(); delete q[id]; queueSet(q); }
+/* Xếp hàng TRƯỚC khi gửi: đang gửi mà rớt mạng, tải lại trang, hay vòng đồng bộ chen vào thì phiên vẫn còn chỗ đứng.
+   `at` là số hiệu của lần sửa; chỉ gỡ khỏi hàng khi đúng lần sửa đó đã lên tới Sheet. */
+let queueSeq = 0;
+function queueAdd(id, op){ const q = queueGet(); const at = Date.now() + '-' + (++queueSeq); q[id] = {op, at}; queueSet(q); return at; }
+function queueDel(id, at){ const q = queueGet(); if(at && at !== 'cu' && q[id] && q[id].at !== at) return; delete q[id]; queueSet(q); }
+function queueFail(id, err){ const q = queueGet(); if(q[id]){ q[id].fail = 1; q[id].err = err || ''; queueSet(q); } }
+function failCount(){ const q = queueGet(); return Object.keys(q).filter(k => q[k].fail).length; }
 function queueCount(){ return Object.keys(queueGet()).length; }
 function queueIds(){ return Object.keys(queueGet()); }
 
 /* ---------- Gọi API, có ghi nhận tình trạng mạng ---------- */
-async function trySend(body){
-  try {
-    const res = await apiPost(body);
-    const ok = !!(res && res.status === 'success');
-    netOk = true;                         // gọi được tới server
-    return ok;
-  } catch(e){ netOk = false; return false; }
+let sendChain = Promise.resolve();
+/* Mọi lệnh ghi đi lần lượt, để bản cũ không bao giờ tới sau và đè bản mới */
+function trySend(makeBody){
+  const viec = sendChain.then(async () => {
+    try {
+      const body = makeBody();
+      if(!body) return null;
+      const res = await apiPost(body);
+      netOk = true;
+      const ok = !!(res && res.status === 'success');
+      lastErr = ok ? '' : ((res && (res.message || res.error)) || 'Máy chủ không nhận');
+      return ok ? res : null;
+    } catch(e){ netOk = false; lastErr = ''; return null; }
+  });
+  sendChain = viec.catch(() => {});
+  return viec;
+}
+/* Gửi một mục trong hàng đợi. Trả về true khi đã lên tới Sheet. */
+async function sendItem(id){
+  let at = null, sent = null, op = '';
+  const res = await trySend(() => {
+    const it = queueGet()[id];
+    if(!it) return null;
+    at = it.at || 'cu'; op = it.op;            // hàng đợi của bản cũ có thể chưa có số hiệu
+    if(op === 'delete') return {action:'delete_session', session_id:id};
+    const s = (currentSession && currentSession.session_id === id) ? sessions.find(x => x.session_id === id) || currentSession
+                                                                   : sessions.find(x => x.session_id === id);
+    if(!s) return null;
+    sent = s.updated_at;
+    return {action:'upsert_session', session:s};
+  });
+  if(at == null) return true;                              // đã có lượt trước gửi giúp
+  if(op !== 'delete' && sent == null){ queueDel(id, at); return true; }   // phiên không còn trong máy
+  if(!res){ queueFail(id, lastErr); return false; }
+  const s = sessions.find(x => x.session_id === id);
+  if(s && res.updated_at && s.updated_at === sent){ s.updated_at = res.updated_at; saveOffline(); }
+  queueDel(id, at);
+  return true;
 }
 
 async function apiSave(session){
   const idx = sessions.findIndex(s => s.session_id === session.session_id);
   if(idx >= 0) sessions[idx] = session; else sessions.unshift(session);
+  queueAdd(session.session_id, 'upsert');
   saveOffline();
   setSyncStatus('pending');
-  const ok = await trySend({action:'upsert_session', session});
-  if(ok){ queueDel(session.session_id); setSyncStatus('ok'); }
-  else  { queueAdd(session.session_id, 'upsert'); setSyncStatus('offline'); }
+  const ok = await sendItem(session.session_id);
+  setSyncStatus(ok ? 'ok' : (authNeed ? 'auth' : 'offline'));
   renderSyncBar();
+  return ok;
 }
 async function apiDelete(id){
+  queueAdd(id, 'delete');
   sessions = sessions.filter(s => s.session_id !== id); saveOffline();
   setSyncStatus('pending');
-  const ok = await trySend({action:'delete_session', session_id:id});
-  if(ok){ queueDel(id); setSyncStatus('ok'); }
-  else  { queueAdd(id, 'delete'); setSyncStatus('offline'); }   // xoá offline cũng phải xếp hàng
+  const ok = await sendItem(id);
+  setSyncStatus(ok ? 'ok' : (authNeed ? 'auth' : 'offline'));
   renderSyncBar();
+  return ok;
 }
 
 /* ---------- Gửi lại: một mục hỏng KHÔNG chặn mục khác ---------- */
@@ -2473,31 +2726,22 @@ async function flushQueue(quiet){
   if(!ids.length) return;
   flushing = true;
   let sent = 0, left = 0;
-  for(const id of ids){
-    const item = q[id] || {};
-    let ok = false;
-    if(item.op === 'delete') ok = await trySend({action:'delete_session', session_id:id});
-    else {
-      const s = sessions.find(x => x.session_id === id);
-      if(!s){ queueDel(id); continue; }           // phiên không còn -> bỏ khỏi hàng đợi
-      ok = await trySend({action:'upsert_session', session:s});
-    }
-    if(ok){ queueDel(id); sent++; } else left++;
-  }
+  for(const id of ids){ if(await sendItem(id)) sent++; else left++; }
   flushing = false;
   renderSyncBar();
   if(sent){
     setSyncStatus(left ? 'offline' : 'ok');
     if(!quiet) showToast('☁️ Đã gửi lên Sheet ' + sent + ' phiên' + (left ? ' · còn ' + left : ''), left ? 'warning' : 'success');
   } else if(!quiet && left){
-    showToast('📴 Chưa gửi được — vẫn giữ đủ trong máy, app sẽ tự thử lại', 'warning');
+    if(authNeed) openPw(); else showToast('📴 Chưa gửi được: ' + (lastErr || 'mất mạng') + '. Vẫn giữ đủ trong máy.', 'warning');
   }
 }
 window.addEventListener('online', () => flushQueue(true));
-setInterval(() => { if(!document.hidden && queueCount()) flushQueue(true); }, 20000);
+setInterval(() => { if(!document.hidden && !authNeed && queueCount()) flushQueue(true); }, 20000);
 
 /* ---------- Gộp bản server vào bản máy, theo TỪNG PHIÊN ---------- */
 function tnum(x){ const t = Date.parse(x || ''); return isNaN(t) ? 0 : t; }
+const HEAL_COLS = ['client_name','location','reflect_1','reflect_2','reflect_3','reflect_4','problem_presented','personal_learning','testimonial'];
 function mergeServerSessions(list){
   if(!Array.isArray(list)) return 0;
   const pend = queueGet();
@@ -2508,7 +2752,11 @@ function mergeServerSessions(list){
     const id = srv.session_id;
     if(!id) return;
     if(pend[id]) return;                       // còn thay đổi chờ gửi -> GIỮ BẢN MÁY
+    if(srv.read_error){                        // ô trên Sheet hỏng -> không nhận, không để trống âm thầm
+      showToast('⚠️ Phiên ' + id + ' trên Sheet bị hỏng dữ liệu (' + srv.read_error + '), app giữ bản trong máy', 'warning'); return; }
     const loc = byId[id];
+    if(loc) HEAL_COLS.forEach(k => {           // chữ từng thành #ERROR! nay máy chủ đọc lại được
+      if(/^#(ERROR!|NAME\?|VALUE!|REF!|N\/A)$/.test(loc[k] || '') && srv[k] && srv[k] !== loc[k]){ loc[k] = srv[k]; changed++; } });
     if(!loc){ sessions.push(normSession(srv)); byId[id] = srv; changed++; return; }
     if(tnum(srv.updated_at) > tnum(loc.updated_at)){   // chỉ nhận khi server thật sự mới hơn
       Object.assign(loc, normSession(srv)); changed++;
@@ -2533,16 +2781,25 @@ async function pullFromServer(){
       const n = mergeServerSessions(normAll(res.sessions));
       saveOffline();
       if(n) renderHome();
-      setSyncStatus(queueCount() ? 'offline' : 'ok');
+      // đang mở một phiên chưa sửa gì mà Sheet có bản mới hơn -> nạp bản mới, tránh lưu đè bản cũ
+      if(n && currentSession && !dirty){
+        const moi = sessions.find(x => x.session_id === currentSession.session_id);
+        if(moi && tnum(moi.updated_at) > tnum(currentSession.updated_at)){
+          currentSession = JSON.parse(JSON.stringify(moi)); ensureSessionStructure(); openDetailScreen(activeTab);
+          showToast('☁️ Đã nạp bản mới hơn từ Google Sheet', 'success');
+        }
+      }
+      setSyncStatus(failCount() ? 'offline' : 'ok');
       return true;
     }
+    if(!authNeed) setSyncStatus('error');
   } catch(e){ netOk = false; setSyncStatus('offline'); }
   return false;
 }
 
 setInterval(async () => {
   if(document.hidden) return;              // KHÔNG dùng navigator.onLine: Wi-Fi còn mà internet chết thì nó vẫn báo true
-  if(currentSession || dirty) return;
+  if(currentSession || dirty || authNeed) return;
   await pullFromServer();
   if(queueCount()) flushQueue(true);
 }, 30000);
@@ -2550,8 +2807,9 @@ setInterval(async () => {
 // ============================================================
 // AUTOSAVE
 // ============================================================
+let dirtySeq = 0;
 function markDirty(){
-  dirty = true;
+  dirty = true; dirtySeq++;
   document.getElementById('autosaveDot').textContent = '● chưa lưu';
   clearTimeout(autosaveTimer);
   autosaveTimer = setTimeout(() => { if(currentSession) saveSession(true); }, 3000);
@@ -2586,23 +2844,23 @@ function renderHome(){
   const badges = {draft:'badge-draft', in_progress:'badge-in_progress', done:'badge-done'};
   renderSyncBar(); kbBadge();
   c.innerHTML = filtered.map(s => `
-    <div class="session-card status-${s.status}" onclick="openSession('${s.session_id}')">
+    <div class="session-card status-${s.status}" onclick="openSession('${jsq(s.session_id)}')">
       <div class="session-card-icon">${icons[s.status]||'📋'}</div>
       <div class="session-card-info">
         <div class="session-card-top">
           <span class="session-id">${esc(s.session_id)}</span>
           <span class="session-client">${esc(s.client_name)||'Chưa có tên KH'}</span>
           <span class="status-badge ${badges[s.status]}">${labels[s.status]||''}</span>
-          ${pend[s.session_id] ? '<span class="card-unsync">📴 chưa lên Sheet</span>' : ''}
+          ${(pend[s.session_id]||{}).fail ? '<span class="card-unsync">📴 chưa lên Sheet</span>' : ''}
         </div>
         <div class="session-card-bottom">Coach: ${esc(s.coach_name)||'—'} &nbsp;·&nbsp; ${dateVN(s.session_date)||'—'} &nbsp;·&nbsp; PP: ${esc((s.session_running&&s.session_running.pp_name))||'—'}${
           ((s.session_running||{}).timer||{}).startedAt ? `<span class="sw-run-badge" data-run="${esc(s.session_id)}">⏱ đang chạy ${fmtClock(swElapsedOf(s.session_running.timer))}</span>` : ''}</div>
       </div>
       <div class="session-card-actions" onclick="event.stopPropagation()">
-        <button class="btn-icon" onclick="openSession('${s.session_id}')" title="Mở xem">👁</button>
-        <button class="btn-icon" onclick="editSession('${s.session_id}')" title="Sửa phiên">✏️</button>
-        <button class="btn-icon" onclick="openExportFor('${s.session_id}')" title="Xuất PDF">📄</button>
-        <button class="btn-icon danger" onclick="openDeleteModal('${s.session_id}')" title="Xóa">🗑</button>
+        <button class="btn-icon" onclick="openSession('${jsq(s.session_id)}')" title="Mở xem">👁</button>
+        <button class="btn-icon" onclick="editSession('${jsq(s.session_id)}')" title="Sửa phiên">✏️</button>
+        <button class="btn-icon" onclick="openExportFor('${jsq(s.session_id)}')" title="Xuất PDF">📄</button>
+        <button class="btn-icon danger" onclick="openDeleteModal('${jsq(s.session_id)}')" title="Xóa">🗑</button>
       </div>
     </div>`).join('');
 }
@@ -2621,8 +2879,8 @@ setInterval(() => {
 function renderSyncBar(){
   const el = document.getElementById('syncBar');
   if(!el) return;
-  const n = queueCount();
-  if(!n && !storageFull){ el.classList.add('hidden'); el.innerHTML = ''; return; }
+  const n = failCount();
+  if(!n && !storageFull && !authNeed){ el.classList.add('hidden'); el.innerHTML = ''; return; }
   el.classList.remove('hidden');
   el.classList.toggle('bad', storageFull);
   let h = '';
@@ -2630,8 +2888,13 @@ function renderSyncBar(){
     h += `<span>🛑 <b>Bộ nhớ trình duyệt đã đầy — không ghi thêm được.</b> Hãy tải dữ liệu ra file rồi xoá bớt phiên cũ.</span>
           <button onclick="openBackup()">🗄 Sao lưu ngay</button>`;
   }
+  if(authNeed){
+    h += `<span>🔐 <b>${esc(authNeed)}</b> Dữ liệu trong máy vẫn dùng bình thường.</span>
+          <button onclick="openPw()">Nhập mật khẩu</button>`;
+  }
   if(n){
-    h += `<span>📴 <b>${n} phiên chưa lên Google Sheet</b> — dữ liệu vẫn nằm đủ trong máy này.</span>
+    const q = queueGet(), loi = [...new Set(Object.keys(q).map(k => q[k].err).filter(Boolean))][0];
+    h += `<span>📴 <b>${n} phiên chưa lên Google Sheet</b> — dữ liệu vẫn nằm đủ trong máy này.${loi && !authNeed ? '<br>Lý do: ' + esc(loi) : ''}</span>
           <button onclick="flushQueue(false)">☁️ Gửi lại ngay</button>
           <button class="ghost" onclick="openBackup()">🗄 Tải ra file</button>`;
   }
@@ -2651,7 +2914,7 @@ function openBackup(){
   let size = 0;
   try { size = (localStorage.getItem(LS_MAIN)||'').length + (localStorage.getItem('al_library_v1')||'').length; } catch(e){}
   document.getElementById('backupInfo').innerHTML =
-    `Đang giữ <b>${sessions.length}</b> phiên · <b>${libComps().length}</b> năng lực · <b>${libInters().length}</b> điểm can thiệp<br>`
+    `Phiên bản app: <b>${APP_VERSION}</b><br>Đang giữ <b>${sessions.length}</b> phiên · <b>${libComps().length}</b> năng lực · <b>${libInters().length}</b> điểm can thiệp<br>`
     + `Dung lượng trong máy: <b>${(size/1024).toFixed(0)} KB</b>`
     + (n ? `<br><span style="color:#b45309">⚠️ ${n} phiên chưa lên Sheet — nên tải ra file trước</span>` : '')
     + (storageFull ? `<br><span style="color:#b91c1c">🛑 Bộ nhớ trình duyệt đã đầy</span>` : '');
@@ -2663,7 +2926,7 @@ function exportBackup(){
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'master-action-learning-' + new Date().toISOString().slice(0,10) + '.json';
+  a.download = 'master-action-learning-' + todayStr() + '.json';
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 20000);
   showToast('⬇️ Đã tải file sao lưu — cất vào Drive cho chắc','success');
@@ -2689,7 +2952,7 @@ function importBackup(input){
     }
     sessions.sort((a,b) => tnum(b.created_at) - tnum(a.created_at));
     saveOffline();
-    sessions.forEach(x => queueAdd(x.session_id, 'upsert'));   // đẩy lại lên Sheet
+    d.sessions.forEach(x => { if(x && x.session_id) queueAdd(x.session_id, 'upsert'); });   // đẩy lại lên Sheet
     renderHome(); renderSyncBar(); closeBackup();
     showToast('⬆️ Đã nhập ' + (add+upd) + ' phiên — đang gửi lên Sheet','success');
     flushQueue(true);
@@ -2738,10 +3001,12 @@ function getNextSessionId(){
       if(n > max) max = n;
     }
   });
-  return 'AL-' + String(max+1).padStart(3,'0');
+  // đuôi 3 ký tự riêng cho từng lần tạo: hai máy cùng tạo "phiên số 31" vẫn là hai phiên khác nhau
+  const CH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', rnd = crypto.getRandomValues(new Uint8Array(3));
+  return 'AL-' + String(max+1).padStart(3,'0') + '-' + Array.from(rnd, x => CH[x % CH.length]).join('');
 }
 function createSession(){
-  const today = new Date().toISOString().split('T')[0];
+  const today = todayStr();
   currentSession = {
     session_id: getNextSessionId(), coach_name: defaultCoach(), client_name:'',
     session_date: today, format:'Trực tiếp', time_start:'', time_end:'', location:'',
@@ -2754,8 +3019,7 @@ function createSession(){
     personal_learning:'', testimonial:'',
     created_at:new Date().toISOString(), updated_at:new Date().toISOString()
   };
-  sessions.unshift(currentSession);
-  openDetailScreen('before');
+  openDetailScreen('before');          // chỉ vào danh sách khi đã có gì để lưu, bấm nhầm không để lại phiên rỗng
 }
 function openSession(id){
   currentSession = JSON.parse(JSON.stringify(sessions.find(s => s.session_id === id) || {}));
@@ -2822,8 +3086,7 @@ function openDetailScreen(tab){
   document.getElementById('homeScreen').classList.add('hidden');
   document.getElementById('detailScreen').classList.remove('hidden');
   document.getElementById('detailSessionId').textContent = currentSession.session_id;
-  const L = {draft:'📝 Đang chuẩn bị', in_progress:'🔄 Đang diễn ra', done:'✅ Hoàn thành'};
-  document.getElementById('detailStatusText').textContent = L[currentSession.status] || '';
+  document.getElementById('detailStatusText').textContent = ST_LABEL[currentSession.status] || '';
   // mỗi tab nạp độc lập: một tab lỗi KHÔNG được chặn tab sau,
   // nếu không các ô của phiên trước còn nguyên trên màn hình và bị ghi sang phiên này
   tabLoadedFor = {before:null, during:null, after:null};
@@ -2836,7 +3099,8 @@ function openDetailScreen(tab){
   if(swState().running || miniState().endAt) startTick();
 }
 function goHome(){
-  if(dirty && !confirm('Còn thay đổi chưa lưu. Vẫn quay lại?')) return;
+  if(dirty) saveSession(true);             // đang sửa dở thì tự lưu, không hỏi
+  clearTimeout(autosaveTimer);
   stopTick(); currentSession = null; dirty = false;
   tabLoadedFor = {before:null, during:null, after:null};
   clearDetailFields();
@@ -3194,8 +3458,27 @@ function renderTeachPrep(){
   setTimeout(() => box.querySelectorAll('.form-textarea').forEach(autoResize), 30);
 }
 
+/* ===== TAB TRƯỚC PHIÊN — 3 BƯỚC ===== */
+const BF_NAMES = ['Thông tin','Chuẩn bị','Dẫn giảng'];
+let bfStep = 1;
+function renderBfSteps(){
+  const el = document.getElementById('bfSteps');
+  if(!el || !currentSession) return;
+  const cb = currentSession.checklist_before || [], tp = TEACH_IDS.filter(id => tpGet(id).c).length;
+  const dem = ['', cb.filter(x => x.checked).length + '/' + cb.length, tp + '/' + TEACH_IDS.length];
+  el.innerHTML = BF_NAMES.map((n,i) => `<button class="bf-step ${bfStep===i+1?'on':''}" onclick="setBfStep(${i+1})"${bfStep===i+1?' aria-current="step"':''}>${i+1}. ${n}${dem[i] ? ` <span>${dem[i]}</span>` : ''}</button>`).join('');
+  document.querySelectorAll('#tabContentBefore [data-step]').forEach(x => x.classList.toggle('hidden', +x.dataset.step !== bfStep));
+  document.getElementById('bfNext').textContent = bfStep < 3 ? 'Bước ' + (bfStep+1) + ': ' + BF_NAMES[bfStep] + ' →' : 'Trong phiên →';
+}
+function setBfStep(n){
+  bfStep = n; renderBfSteps(); window.scrollTo(0,0);
+  document.querySelectorAll('#tabContentBefore [data-step="'+n+'"] textarea').forEach(autoResize);   // ô đang ẩn đo ra 0, nay hiện mới đo đúng
+}
+function bfNext(){ if(bfStep < 3) setBfStep(bfStep+1); else saveAndSwitchTab('during'); }
+
 function loadBeforeTab(){
   const s = currentSession;
+  bfStep = 1;
   document.getElementById('b_session_id').value = s.session_id;
   document.getElementById('b_date').value = s.session_date || '';
   document.getElementById('b_coach').value = s.coach_name || '';
@@ -3218,6 +3501,7 @@ function loadBeforeTab(){
     </div>`).join('');
   setTimeout(() => document.querySelectorAll('#checklistBeforeList .form-textarea').forEach(autoResize), 30);
   renderCompProposal(); renderMentorTips(); renderTeachPrep();
+  renderBfSteps();
 }
 function toggleCB(i,v){ currentSession.checklist_before[i].checked = v; document.getElementById('cbItem'+i).classList.toggle('checked',v); markDirty(); }
 function updateCBNote(i,v){ currentSession.checklist_before[i].note = v; markDirty(); }
@@ -3301,11 +3585,11 @@ function renderMembers(){
     <div class="member-card">
       <div class="member-card-role">M${i+1} — Thành viên <span class="member-card-role-en">(Member)</span></div>
       <input type="text" class="form-input" placeholder="Họ và tên" value="${esc(x.name)}" oninput="updateMember(${i},'name',this.value)" style="margin-bottom:6px;">
-      <div class="comp-label">Năng lực rèn luyện <span style="font-size:9px;color:var(--gray-mid);">(1 năng lực)</span></div>
+      <div class="comp-label">Năng lực rèn luyện <span style="font-size:12px;color:var(--gray-mid);">(1 năng lực)</span></div>
       <button class="comp-select-btn" onclick="openCompModal('member',${i})">
         <span class="${x.competency?'comp-selected':''}">${esc(x.competency)||'— Chọn năng lực —'}</span><span>▼</span>
       </button>
-      <button style="margin-top:6px;width:100%;padding:5px;border-radius:6px;font-size:11px;background:transparent;color:var(--danger);border:1px solid var(--danger);" onclick="removeMember(${i})">🗑 Xóa</button>
+      <button style="margin-top:6px;width:100%;padding:5px;border-radius:6px;font-size:12px;background:transparent;color:var(--danger);border:1px solid var(--danger);" onclick="removeMember(${i})">🗑 Xóa</button>
     </div>`).join('');
   document.getElementById('btnAddMember').style.display = m.length >= MAX_MEMBERS ? 'none' : 'flex';
 }
@@ -3315,16 +3599,52 @@ function renderObservers(){
     <div class="member-card">
       <div class="member-card-role" style="color:var(--gray-mid);">O${i+1} — Người quan sát <span class="member-card-role-en">(Observer)</span></div>
       <input type="text" class="form-input" placeholder="Họ và tên" value="${esc(x.name)}" oninput="updateObserver(${i},'name',this.value)">
-      <button style="margin-top:6px;width:100%;padding:5px;border-radius:6px;font-size:11px;background:transparent;color:var(--danger);border:1px solid var(--danger);" onclick="removeObserver(${i})">🗑 Xóa</button>
+      <button style="margin-top:6px;width:100%;padding:5px;border-radius:6px;font-size:12px;background:transparent;color:var(--danger);border:1px solid var(--danger);" onclick="removeObserver(${i})">🗑 Xóa</button>
     </div>`).join('');
   document.getElementById('btnAddObserver').style.display = o.length >= 5 ? 'none' : 'flex';
 }
 const MAX_MEMBERS = 7;
 function addMember(){ const m = currentSession.session_running.members; if(m.length>=MAX_MEMBERS) return; m.push({name:'',competency:''}); renderMembers(); renderSessionTable(); markDirty(); }
-function removeMember(i){ currentSession.session_running.members.splice(i,1); renderMembers(); renderSessionTable(); renderRecog(); markDirty(); }
+/* Ghi chú, ghi nhận, câu hỏi… gắn theo khoá m0, m1, o0… Xoá một người thì khoá của những người sau
+   phải lùi một bậc CÙNG LÚC, nếu không câu của người này thành của người kia. */
+function dropPerson(kind, i){
+  const r = currentSession.session_running;
+  const re = new RegExp('^' + kind + '(\\d+)$');
+  const doi = k => { const m = re.exec(k || ''); if(!m) return k; const n = +m[1]; return n === i ? null : (n > i ? kind + (n-1) : k); };
+  const doiObj = o => { if(!o) return; const moi = {}; Object.keys(o).forEach(k => { const t = doi(k); if(t) moi[t] = o[k]; });
+    Object.keys(o).forEach(k => delete o[k]); Object.assign(o, moi); };
+  r.stages.forEach(st => doiObj(st.notes));
+  doiObj(r.recogSelf); doiObj(r.recogPeer);
+  r.recogManual = (r.recogManual || []).filter(x => doi(x.who) !== null);
+  r.recogManual.forEach(x => x.who = doi(x.who));
+  (r.askList || []).forEach(x => { x.who = doi(x.who) || 'khac'; });
+  (r.interventions || []).forEach(c => { c.related = doi(c.related) || 'all'; });
+}
+function countOf(k){
+  const r = currentSession.session_running;
+  let n = r.stages.reduce((a,st) => a + String(normNote((st.notes||{})[k]).raw).split('\n').filter(x => x.trim()).length, 0);
+  n += (r.recogManual||[]).filter(x => x.who === k).length;
+  n += ((r.recogSelf||{})[k] ? 1 : 0) + ((r.recogPeer||{})[k] ? 1 : 0);
+  return n;
+}
+function askDrop(k, ten){
+  const n = countOf(k);
+  return confirm('Xoá ' + ten + ' khỏi phiên?' + (n ? '\n\n' + n + ' dòng ghi chú và ghi nhận của người này sẽ bị xoá theo, không lấy lại được.' : ''));
+}
+function removeMember(i){
+  const m = currentSession.session_running.members;
+  if(!askDrop('m'+i, m[i].name || 'thành viên M'+(i+1))) return;
+  closeEditor(false); dropPerson('m', i); m.splice(i,1);
+  renderMembers(); renderSessionTable(); renderRecog(); renderFlow(); renderPartSummary(); markDirty();
+}
 function updateMember(i,k,v){ currentSession.session_running.members[i][k]=v; if(k==='name'){ renderSessionTable(); renderRecog(); renderFlow(); renderPartSummary(); } markDirty(); }
 function addObserver(){ const o = currentSession.session_running.observers; if(o.length>=5) return; o.push({name:''}); renderObservers(); markDirty(); }
-function removeObserver(i){ currentSession.session_running.observers.splice(i,1); renderObservers(); markDirty(); }
+function removeObserver(i){
+  const o = currentSession.session_running.observers;
+  if(!askDrop('o'+i, o[i].name || 'người quan sát O'+(i+1))) return;
+  dropPerson('o', i); o.splice(i,1);
+  renderObservers(); renderRecog(); renderPartSummary(); markDirty();
+}
 function updateObserver(i,k,v){ currentSession.session_running.observers[i][k]=v; markDirty(); }
 
 // ============================================================
@@ -3375,7 +3695,7 @@ function renderCompList(){
   if(compIdx >= list.length) compIdx = Math.max(0, list.length - 1);
   let html = list.map((c, i) => `
     <div class="comp-option ${c.name===cur?'selected':''} ${i===compIdx?'hi':''}"
-         onclick="chooseComp('${esc(c.name).replace(/'/g,"&#39;")}')" onmouseenter="compIdx=${i};markCompHi()">
+         onclick="chooseComp(compMatches()[${i}].name)" onmouseenter="compIdx=${i};markCompHi()">
       <span class="co-tick">${c.name===cur?'✓':''}</span>
       <span class="co-name">${esc(c.name)}</span>
       ${cpSide(c.name)?`<span class="cp-sug">★ ${cpSide(c.name)}</span>`:''}
@@ -3516,12 +3836,12 @@ function recogKeys(){
 }
 
 /* ===== CỠ CHỮ Ô GHI CHÚ ===== */
-const NOTE_FS_STEPS = [10, 11, 12, 13];
-let noteFs = parseInt(localStorage.getItem('al_noteFs')||'11', 10);
+const NOTE_FS_STEPS = [12, 13, 14, 16];
+let noteFs = parseInt(localStorage.getItem('al_noteFs')||'13', 10);
 function applyNoteFs(){
-  if(NOTE_FS_STEPS.indexOf(noteFs) < 0) noteFs = 11;
+  if(NOTE_FS_STEPS.indexOf(noteFs) < 0) noteFs = 13;
   document.documentElement.style.setProperty('--note-fs', noteFs + 'px');
-  document.documentElement.style.setProperty('--note-lh', noteFs <= 10 ? '1.35' : '1.40');
+  document.documentElement.style.setProperty('--note-lh', noteFs <= 12 ? '1.38' : '1.42');
   const l = document.getElementById('fsLabel'); if(l) l.textContent = noteFs;
   localStorage.setItem('al_noteFs', String(noteFs));
   fitTable();
@@ -3531,14 +3851,14 @@ function stepNoteFs(d){
   noteFs = NOTE_FS_STEPS[Math.max(0, Math.min(NOTE_FS_STEPS.length-1, i + d))];
   applyNoteFs();
 }
-function resetNoteFs(){ noteFs = 11; applyNoteFs(); }
+function resetNoteFs(){ noteFs = 13; applyNoteFs(); }
 
 /* ===== BỀ RỘNG CỘT NGƯỜI — tự co khi đông người ===== */
 function applyColWidths(){
   const n = colKeys().length;                       // PP + tối đa 7 thành viên
   const fixed = 134 + 148 + (hideQCol ? 0 : 190);
   const avail = Math.max(600, window.innerWidth - 64) - fixed;
-  const w = Math.max(112, Math.min(168, Math.floor(avail / Math.max(1,n))));
+  const w = Math.max(112, Math.min(190, Math.floor(avail / Math.max(1,n))));
   document.documentElement.style.setProperty('--col-w', w + 'px');
   document.documentElement.style.setProperty('--tbl-min', (fixed + n*w) + 'px');
 }
@@ -3560,6 +3880,29 @@ function toggleQOpen(si){
   st.qOpen = !st.qOpen; renderSessionTable();
 }
 
+/* ===== ĐIỆN THOẠI: mỗi lần hiện một người ===== */
+const MOB = window.matchMedia('(max-width:700px), (max-height:500px)');
+let mobWho = 'pp';
+MOB.addEventListener('change', () => { if(currentSession && !editorCell) renderSessionTable(); });
+function toggleSwMore(){ document.querySelector('.sw-stack').classList.toggle('more'); fitTable(); }
+function setMobWho(k){
+  const dangGo = !!editorCell;
+  mobWho = k;
+  if(dangGo) openEditor(activeIdx(), k); else renderSessionTable();
+}
+function renderMobPeople(){
+  const el = document.getElementById('mobPeople');
+  if(!el || !MOB.matches) return;
+  const st = currentSession.session_running.stages, x = el.scrollLeft;
+  el.innerHTML = colKeys().map(k => {
+    const p = personInfo(k); let q = 0, star = 0, warn = false;
+    st.forEach((_,i) => { const n = parseNote(getNote(i,k)); q += n.qCount; star += n.starCount; if(n.maxRun >= 3) warn = true; });
+    return `<button class="mob-p ${k===mobWho?'on':''} ${warn?'warn':''}" onclick="setMobWho('${k}')">${esc(p.name || p.tag)}${q||star ? `<small>${q?q+'?':''}${star?' ⭐'+star:''}</small>` : ''}</button>`;
+  }).join('') + `<button class="mob-p" onclick="openIntCard(null)">🎯 Can thiệp</button>`;
+  el.scrollLeft = x;
+  const on = el.querySelector('.on');
+  if(on && (on.offsetLeft < x || on.offsetLeft + on.offsetWidth > x + el.clientWidth)) el.scrollLeft = on.offsetLeft - 12;
+}
 function renderSessionTable(){
   if(!currentSession) return;
   const r = currentSession.session_running;
@@ -3567,6 +3910,8 @@ function renderSessionTable(){
   const keys = colKeys();
   const ranges = stageRanges();
   const ai = activeIdx();
+  if(keys.indexOf(mobWho) < 0) mobWho = 'pp';
+  renderMobPeople();
 
   // HEADER
   let head = `<tr>
@@ -3601,7 +3946,7 @@ function renderSessionTable(){
     let qCell = '';
     if(!hideQCol){
       if(isCur || stage.qOpen){
-        const shown = stage.qOpen ? stage.questions : stage.questions.slice(0,2);
+        const shown = stage.qOpen ? stage.questions : (MOB.matches ? [] : stage.questions.slice(0,2));
         const rest = stage.questions.length - shown.length;
         qCell = `<div class="questions-list">` + shown.map((q,qi) => `
           <div class="question-item"><span class="question-text">${esc(q)}</span>
@@ -3609,9 +3954,9 @@ function renderSessionTable(){
               <button class="btn-q" onclick="editQuestion(${si},${qi})" title="Sửa">✏️</button>
               <button class="btn-q del" onclick="deleteQuestion(${si},${qi})" title="Xóa">🗑</button>
             </div></div>`).join('') + `</div>` +
-          (rest > 0 ? `<button class="btn-more-q" onclick="toggleQOpen(${si})">▾ còn ${rest} câu</button>` :
+          (rest > 0 ? `<button class="btn-more-q" onclick="toggleQOpen(${si})">${MOB.matches ? '💡 ' + rest + ' câu gợi ý ▾' : '▾ còn ' + rest + ' câu'}</button>` :
             (stage.qOpen && stage.questions.length > 2 ? `<button class="btn-more-q" onclick="toggleQOpen(${si})">▴ thu gọn</button>` : '')) +
-          `<button class="btn-add-q" onclick="addQuestion(${si})">＋ Thêm câu hỏi</button>`;
+          (MOB.matches && !stage.qOpen && stage.questions.length ? '' : `<button class="btn-add-q" onclick="addQuestion(${si})">＋ Thêm câu hỏi</button>`);
       } else {
         qCell = `<div class="q-compact">${stage.questions.length} câu gợi ý</div>`;
       }
@@ -3644,13 +3989,13 @@ function renderSessionTable(){
       const note = getNote(si, k);
       const p = parseNote(note);
       if(isCur){
-        row += `<td class="note-cell" data-si="${si}" data-who="${k}" data-ci="${ci}">
+        row += `<td class="note-cell${k===mobWho?' mob-on':''}" data-si="${si}" data-who="${k}" data-ci="${ci}">
           <div class="note-box" id="box_${si}_${k}">
             <div class="note-view" onclick="openEditor(${si},'${k}')">${renderNoteView(p)}</div>
           </div></td>`;
       } else {
         const n = p.lines.filter(l => !l.empty).length;
-        row += `<td class="note-cell" data-si="${si}" data-who="${k}">
+        row += `<td class="note-cell${k===mobWho?' mob-on':''}" data-si="${si}" data-who="${k}">
           <div class="note-box"><div class="note-compact" onclick="setActiveStage(${si})">
             ${n ? `<span class="has">${n}</span>` : '·'}${p.starCount ? ` <span class="st">⭐${p.starCount}</span>` : ''}
           </div></div></td>`;
@@ -3678,14 +4023,23 @@ function fitTable(){
     const reserve = stack.offsetHeight
                   + (panel ? panel.offsetHeight : 44)
                   + (bar ? bar.offsetHeight : 48) + 4;
-    const h = Math.max(220, window.innerHeight - reserve);
+    // bàn phím ảo mở: chỉ tính phần còn nhìn thấy, ẩn bớt mọi thứ trừ ô đang gõ
+    const vv = window.visualViewport;
+    const kb = MOB.matches && !!editorCell && !!vv && vv.height < 560;   // iPhone chỉ co vùng nhìn, Android co cả trang
+    document.body.classList.toggle('kb', kb);
+    const h = kb ? Math.max(120, vv.height - stack.offsetHeight) : Math.max(220, window.innerHeight - reserve);
     wrap.style.maxHeight = h + 'px';
 
     // Chỗ trống còn lại dồn hết cho ô ghi chú của bước đang chạy
     const th = document.querySelector('#tableHead th');
     const headH = th ? th.offsetHeight : 50;
     const nStages = (currentSession && currentSession.session_running.stages.length) || 7;
-    const noteH = Math.max(120, Math.min(420, h - headH - (nStages-1)*39 - 4));
+    let noteH = Math.max(120, Math.min(420, h - headH - (nStages-1)*39 - 4));
+    if(MOB.matches){
+      const row = document.querySelector('#tableBody tr.cur'), box = row && row.querySelector('.mob-on .note-box');
+      const dau = row && box ? row.offsetHeight - box.offsetHeight : 60;
+      noteH = kb ? Math.max(90, h - dau - 4) : Math.max(200, h - dau - (nStages-1)*45 - 4);
+    }
     document.documentElement.style.setProperty('--active-note-h', noteH + 'px');
 
     scrollActiveRowIntoView();
@@ -3737,6 +4091,7 @@ window.addEventListener('scroll', () => {
 }, {passive:true});
 
 window.addEventListener('resize', fitTable);
+if(window.visualViewport) window.visualViewport.addEventListener('resize', fitTable);
 
 function updateDuration(si,v){
   currentSession.session_running.stages[si].duration = parseInt(v) || 0;
@@ -3764,10 +4119,19 @@ function deleteQuestion(si,qi){
 // Ô GHI CHÚ — soạn thảo
 // ============================================================
 let editorCell = null;   // {si, who}
+/* Đang gõ mà bấm chỗ khác: ô mất con trỏ ngay lúc NHẤN chuột. Vẽ lại bảng lúc đó thì nút sắp bấm bị thay mất,
+   phải bấm hai lần. Nên chờ cú bấm xong rồi mới vẽ. */
+let chuotDangBam = false, choVe = null;
+function veLai(){ clearTimeout(choVe); choVe = null; if(currentSession){ renderSessionTable(); renderRecog(); renderFlow(); } }
+function henVe(){ clearTimeout(choVe); choVe = setTimeout(veLai, 800); }
+document.addEventListener('mousedown', () => { chuotDangBam = true; }, true);
+document.addEventListener('mouseup', () => { chuotDangBam = false; if(choVe) { clearTimeout(choVe); choVe = setTimeout(veLai, 0); } }, true);
 
 function openEditor(si, who, caretEnd){
   if(si !== activeIdx()) setActiveStage(si);
   closeEditor(false);
+  if(choVe) veLai();
+  if(MOB.matches){ mobWho = who; renderSessionTable(); }
   const box = document.getElementById('box_'+si+'_'+who);
   if(!box) return;
   const note = getNote(si, who);
@@ -3797,7 +4161,8 @@ function closeEditor(rerender){
     const note = getNote(si, who);
     note.raw = ta.value;
   }
-  if(rerender !== false) renderSessionTable(), renderRecog(), renderFlow();
+  document.body.classList.remove('kb');
+  if(rerender !== false){ if(chuotDangBam) henVe(); else veLai(); }
 }
 
 function padStamps(arr, n){
@@ -4034,10 +4399,10 @@ function renderIntStrip(){
     const nm = c.point ? c.point.name.split('–').pop().trim() : (c.want || 'thẻ trống');
     const cls = c.doneAt == null ? 'wait' : (c.verdict ? '' : 'watch');
     const tag = c.doneAt == null ? `⏳ ${c.createdAt}′` : (c.verdict ? '✅' : `👁 ${c.doneAt}′`);
-    h += `<span class="int-chip ${cls}" onclick="openIntCard('${c.id}')">${tag} ${esc(nm).slice(0,34)}</span>`;
+    h += `<span class="int-chip ${cls}" onclick="openIntCard('${jsq(c.id)}')">${tag} ${esc(nm).slice(0,34)}</span>`;
   });
   sig.forEach(x => {
-    h += `<span class="int-chip sig" onclick="newFromSignal('${esc(x.point.id)}')">💡 ${esc(x.why).slice(0,46)} → tạo thẻ</span>`;
+    h += `<span class="int-chip sig" onclick="newFromSignal('${jsq(x.point.id)}')">💡 ${esc(x.why).slice(0,46)} → tạo thẻ</span>`;
   });
   if(!cs.length && !sig.length) h += `<span class="int-empty">chưa có thẻ nào — bấm “＋ Thẻ mới” khi thấy điểm cần can thiệp</span>`;
   el.innerHTML = h;
@@ -4169,7 +4534,7 @@ function renderIntList(){
 
   const opt = x => {
     const ef = x.used ? `${x.used} lần · ${Math.round((x.ok/x.used)*100)}% ✓` : '';
-    return `<div class="int-opt ${c.point&&c.point.id===x.id?'on':''}" onclick="intChoosePoint('${x.id}')">
+    return `<div class="int-opt ${c.point&&c.point.id===x.id?'on':''}" onclick="intChoosePoint('${jsq(x.id)}')">
       <span class="st ${esc(x.stream)}" title="${esc(STREAM_VI[x.stream]||'')}">${esc(x.stream)}</span>
       <span>${esc(x.name.split('–').slice(1).join('–').trim() || x.name)}</span>
       <span class="ef">${ef}</span></div>`;
@@ -4179,7 +4544,7 @@ function renderIntList(){
   const sig = interventionSignals().filter(x => !intStream || x.point.stream === intStream);
   if(!q && sig.length){
     h += `<div class="int-group">💡 Đang xảy ra ngay lúc này</div>` + sig.map(x =>
-      `<div class="int-opt sig" onclick="intChoosePoint('${x.point.id}')">
+      `<div class="int-opt sig" onclick="intChoosePoint('${jsq(x.point.id)}')">
          <span class="st ${esc(x.point.stream)}">${esc(x.point.stream)}</span>
          <span><span class="int-sig-why">⚠ ${esc(x.why)}</span>${esc(x.point.name)}</span></div>`).join('');
   }
@@ -4284,7 +4649,7 @@ function renderIntCard(){
   }
 
   h += `<div class="int-foot"><button class="btn-mini" style="color:var(--danger)" onclick="intDelete()">🗑 Xoá thẻ</button>
-        <span style="font-size:11px;color:var(--gray-mid)">Đóng thẻ là tự lưu</span></div>`;
+        <span style="font-size:12px;color:var(--gray-mid)">Đóng thẻ là tự lưu</span></div>`;
   document.getElementById('intBody').innerHTML = h;
   if(c.step === 1){
     const inp = document.getElementById('intSearch');
@@ -4339,7 +4704,7 @@ function toggleRecog(e){
 
 function recogItemHTML(it, showWho){
   const p = personInfo(it.credit);
-  return `<div class="rg-item" onclick="recogClick(${it.si},'${it.srcWho}',${it.manual==null?-1:it.manual})">
+  return `<div class="rg-item" onclick="recogClick(${it.si},'${jsq(it.srcWho)}',${it.manual==null?-1:it.manual})">
     <span class="rg-t" title="${clockAt(it.t) ? 'khoảng '+clockAt(it.t) : ''}">${it.t}′</span>
     <div class="rg-c">
       <div class="rg-top">
@@ -4440,7 +4805,7 @@ function renderStats(){
       <td class="num">${tot.q}</td><td class="num">${tot.a}</td><td class="num">${tot.pending}</td>
       <td class="num">${tot.bhv}</td><td class="num">${tot.star}</td><td class="num"></td><td></td></tr></tfoot>
   </table>
-  <div style="font-size:11px;color:var(--gray-mid);margin-top:7px;line-height:1.5;">
+  <div style="font-size:12px;color:var(--gray-mid);margin-top:7px;line-height:1.5;">
     <b>Chưa đáp</b> = câu hỏi người đó đặt mà chưa có dòng trả lời nào theo sau — từ 3 trở lên là lúc cân nhắc can thiệp.
     <b>Lượt đáp</b> = số câu trả lời ghi trong cột của người đó (mặc định là PP trả lời).
   </div>`;
@@ -4508,7 +4873,7 @@ function renderIntStats(){
       ${c.want?`<div class="is-want"><b>Muốn thấy:</b> ${esc(c.want)}</div>`:''}
       ${says}
       ${c.followNote?`<div class="is-fo">→ ${esc(c.followNote)}</div>`:''}
-      <button class="btn-mini" onclick="openIntCard('${c.id}')" style="margin-top:5px">Mở thẻ</button>
+      <button class="btn-mini" onclick="openIntCard('${jsq(c.id)}')" style="margin-top:5px">Mở thẻ</button>
     </div>`;
   }).join('');
   h += `<button class="btn-mini" onclick="copyIntText()" style="margin-top:8px">📋 Chép toàn bộ</button>`;
@@ -4870,18 +5235,18 @@ function askRowHTML(it, sess, showSess){
       ${showSess ? `<span class="ask-sess">${esc(S.session_id)}${S.client_name ? ' · ' + esc(S.client_name) : ''}${S.session_date ? ' · ' + dateVN(S.session_date) : ''}</span>` : ''}
       <span class="ask-meta">${esc(askWhoName(S, it.who))}</span>
       <span class="ask-tools">
-        <button onclick="askEditQ('${it.id}'${showSess ? `,sessById('${esc(S.session_id)}')` : ''})">✏️ Sửa</button>
-        <button onclick="askAnswer('${it.id}'${showSess ? `,sessById('${esc(S.session_id)}')` : ''})">💡 Giải đáp</button>
-        <button class="del" onclick="askDel('${it.id}'${showSess ? `,sessById('${esc(S.session_id)}')` : ''})">🗑</button>
+        <button onclick="askEditQ('${jsq(it.id)}'${showSess ? `,sessById('${jsq(S.session_id)}')` : ''})">✏️ Sửa</button>
+        <button onclick="askAnswer('${jsq(it.id)}'${showSess ? `,sessById('${jsq(S.session_id)}')` : ''})">💡 Giải đáp</button>
+        <button class="del" onclick="askDel('${jsq(it.id)}'${showSess ? `,sessById('${jsq(S.session_id)}')` : ''})">🗑</button>
       </span>
     </div>
     <div class="ask-q">${esc(it.q)}</div>
     ${it.a ? `<div class="ask-a"><b>Giải đáp${it.src ? ' · ' + esc(it.src) : ''}:</b> ${esc(it.a)}</div>` : ''}
     <div class="ask-row">
-      <select onchange="askSetField('${it.id}','st',this.value${showSess ? `,sessById('${esc(S.session_id)}')` : ''});${showSess ? 'renderKB()' : 'renderAskList()'}">
+      <select onchange="askSetField('${jsq(it.id)}','st',this.value${showSess ? `,sessById('${jsq(S.session_id)}')` : ''});${showSess ? 'renderKB()' : 'renderAskList()'}">
         ${ASK_ORDER.map(k => `<option value="${k}"${it.st===k?' selected':''}>${ASK_ST[k]}</option>`).join('')}
       </select>
-      <select onchange="askSetField('${it.id}','who',this.value${showSess ? `,sessById('${esc(S.session_id)}')` : ''})">
+      <select onchange="askSetField('${jsq(it.id)}','who',this.value${showSess ? `,sessById('${jsq(S.session_id)}')` : ''})">
         ${people.map(p => `<option value="${p.v}"${it.who===p.v?' selected':''}>${esc(p.n)}</option>`).join('')}
       </select>
     </div>
@@ -4900,7 +5265,7 @@ function renderAskList(){
   const open = arr.filter(x => x.st !== 'done').length;
   const lab = document.getElementById('askProgress');
   if(lab) lab.textContent = arr.length ? (open ? open + '/' + arr.length + ' chưa giải đáp' : '✓ đã giải đáp hết') : '';
-  if(lab) lab.style.color = arr.length && open ? 'var(--danger)' : 'var(--teal)';
+  if(lab) lab.style.color = arr.length && open ? 'var(--danger)' : 'var(--teal-dark)';
   box.innerHTML = arr.length
     ? arr.map(it => askRowHTML(it, currentSession, false)).join('')
     : '<div class="recog-empty">Chưa có câu hỏi nào. Bấm <b>＋ Thêm câu hỏi</b> để ghi thắc mắc còn treo sau phiên.</div>';
@@ -4985,33 +5350,49 @@ function collectAfter(){
 // ============================================================
 // SAVE
 // ============================================================
-async function saveSession(silent){
+const ST_LABEL = {draft:'📝 Đang chuẩn bị', in_progress:'🔄 Đang diễn ra', done:'✅ Hoàn thành'};
+/* Gom mọi ô trên màn hình vào phiên rồi cất xuống máy — chạy xong ngay, không chờ mạng */
+function commitLocal(){
   if(!currentSession) return;
   if(editorCell){ const {si,who} = editorCell; const ta = document.getElementById('ta_'+si+'_'+who); if(ta) getNote(si,who).raw = ta.value; }
   collectBefore(); collectDuring(); collectAfter();
-  if(currentSession.status === 'draft') currentSession.status = 'in_progress';
+  if(currentSession.status === 'draft' && swState().clockStart) currentSession.status = 'in_progress';
   currentSession.updated_at = new Date().toISOString();
   const idx = sessions.findIndex(s => s.session_id === currentSession.session_id);
   if(idx >= 0) sessions[idx] = currentSession; else sessions.unshift(currentSession);
-  await apiSave(currentSession);
-  dirty = false;
-  document.getElementById('autosaveDot').textContent = '✓ đã lưu';
-  setTimeout(() => { if(!dirty) document.getElementById('autosaveDot').textContent = ''; }, 2500);
-  if(!silent) showToast('✅ Đã lưu thành công!','success');
-  document.getElementById('detailStatusText').textContent = '🔄 Đang diễn ra';
+  queueAdd(currentSession.session_id, 'upsert');
+  saveOffline();
+}
+async function saveSession(silent){
+  if(!currentSession) return;
+  clearTimeout(autosaveTimer);
+  const phien = currentSession, seq = dirtySeq;
+  commitLocal();
+  const ok = await apiSave(phien);
+  const dot = document.getElementById('autosaveDot');
+  if(currentSession === phien){
+    if(seq === dirtySeq){                  // không có gì gõ thêm trong lúc gửi
+      dirty = false;
+      dot.textContent = ok ? '✓ đã lưu' : '✓ lưu trong máy';
+      setTimeout(() => { if(!dirty) dot.textContent = ''; }, 2500);
+    }
+    document.getElementById('detailStatusText').textContent = ST_LABEL[phien.status] || '';
+  }
+  if(!silent){
+    if(ok) showToast('✅ Đã lưu lên Google Sheet','success');
+    else showToast('💾 Đã lưu trong máy, chưa lên Sheet: ' + (authNeed || lastErr || 'mất mạng'), 'warning');
+  }
 }
 async function completeSession(){
-  collectBefore(); collectDuring(); collectAfter();
   currentSession.status = 'done';
   swPause(swState()); stopTick();
-  currentSession.updated_at = new Date().toISOString();
-  const idx = sessions.findIndex(s => s.session_id === currentSession.session_id);
-  if(idx >= 0) sessions[idx] = currentSession; else sessions.unshift(currentSession);
   showLoading('Đang hoàn thành phiên...');
-  await apiSave(currentSession);
-  hideLoading(); dirty = false;
-  showToast('✅ Phiên đã hoàn thành!','success');
-  setTimeout(goHome, 1200);
+  const phien = currentSession;
+  commitLocal();
+  const ok = await apiSave(phien);
+  hideLoading(); dirty = false; clearTimeout(autosaveTimer);
+  showToast(ok ? '✅ Phiên đã hoàn thành!' : '✅ Phiên đã hoàn thành, lưu trong máy, chưa lên Sheet', ok ? 'success' : 'warning');
+  setTimeout(() => { if(currentSession === phien) goHome(); }, 1200);
 }
 
 // ============================================================
@@ -5026,18 +5407,23 @@ function openDeleteModal(id){
   document.getElementById('btnDeleteConfirm').classList.remove('ready');
   document.getElementById('deleteModal').classList.remove('hidden');
 }
+/* Gõ AL-031 hoặc đủ AL-031-K7Q đều được, không phân biệt hoa thường */
+function sameCode(v){
+  const id = String((sessionToDelete||{}).session_id || '').toUpperCase(), t = String(v||'').trim().toUpperCase();
+  return !!t && (t === id || t === id.split('-').slice(0,2).join('-'));
+}
 function checkDeleteConfirm(){
   const v = document.getElementById('deleteConfirmInput').value.trim();
-  document.getElementById('btnDeleteConfirm').classList.toggle('ready', v === (sessionToDelete||{}).session_id);
+  document.getElementById('btnDeleteConfirm').classList.toggle('ready', sameCode(v));
 }
 function closeDeleteModal(){ document.getElementById('deleteModal').classList.add('hidden'); sessionToDelete = null; }
 async function confirmDelete(){
   if(!sessionToDelete) return;
-  if(document.getElementById('deleteConfirmInput').value.trim() !== sessionToDelete.session_id) return;
+  if(!sameCode(document.getElementById('deleteConfirmInput').value)) return;
   showLoading('Đang xóa phiên...');
-  await apiDelete(sessionToDelete.session_id);
+  const ok = await apiDelete(sessionToDelete.session_id);
   closeDeleteModal(); renderHome(); hideLoading();
-  showToast('🗑 Phiên đã được xóa','success');
+  showToast(ok ? '🗑 Phiên đã được xóa' : '🗑 Đã xoá trong máy, sẽ xoá trên Sheet khi gửi được', ok ? 'success' : 'warning');
 }
 
 // ============================================================
@@ -5499,7 +5885,7 @@ function applyKeyLabels(){
 // ============================================================
 // UI UTILITIES
 // ============================================================
-function autoResize(el){ el.style.height = 'auto'; el.style.height = Math.max(52, el.scrollHeight) + 'px'; }
+function autoResize(el){ if(!el.offsetParent) return; el.style.height = 'auto'; el.style.height = Math.max(52, el.scrollHeight) + 'px'; }
 function showToast(msg, type){
   const t = document.getElementById('toast');
   t.textContent = msg; t.className = 'toast show ' + (type||'');
@@ -5511,6 +5897,7 @@ function setSyncStatus(st){
   const el = document.getElementById('syncStatus');
   if(st === 'ok'){ el.className = 'header-sync sync-ok'; el.textContent = '☁️ Đã đồng bộ'; }
   else if(st === 'pending'){ el.className = 'header-sync sync-pending'; el.textContent = '⏳ Đang lưu...'; }
+  else if(st === 'auth'){ el.className = 'header-sync sync-error'; el.textContent = '🔐 Cần mật khẩu'; }
   else if(st === 'offline'){ el.className = 'header-sync sync-error'; el.textContent = '📴 Offline — đã lưu máy'; }
   else { el.className = 'header-sync sync-error'; el.textContent = '⚠️ Lỗi kết nối'; }
 }
